@@ -1,0 +1,311 @@
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH5WSCIgxzZrnUzLx6kvJqPqBOYndv0JiI/KxOJsa4jl narsingpatil205+work@gmail.com
+
+
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH5WSCIgxzZrnUzLx6kvJqPqBOYndv0JiI/KxOJsa4jl narsingpatil205+work@gmail.com
+
+
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII7vI4pfWtkiQP0O7Uhm+AWIRSZqx2GQKC7VHuv4054m narsingpatil205+work@gmail.com
+===============================================================================================
+Microsoft Windows [Version 10.0.26100.6584]
+(c) Microsoft Corporation. All rights reserved.
+
+D:\saurabh>git init
+Initialized empty Git repository in D:/saurabh/.git/
+
+D:\saurabh>git clone https://github.com/NarsingPatil98/Thread_program.git
+Cloning into 'Thread_program'...
+remote: Enumerating objects: 6, done.
+remote: Counting objects: 100% (6/6), done.
+remote: Compressing objects: 100% (3/3), done.
+remote: Total 6 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (6/6), done.
+
+D:\saurabh>cd Thread_program
+
+D:\saurabh\Thread_program>git add .
+
+D:\saurabh\Thread_program>git commit -m "Add thread programming files / notes"
+[main a96cb5b] Add thread programming files / notes
+ 41 files changed, 2510 insertions(+)
+ create mode 100644 CastingDemo.java
+ create mode 100644 Date_Time_API.java
+ create mode 100644 DeadLock2.java
+ create mode 100644 DeadLock_Condition.java
+ create mode 100644 Demo.java
+ create mode 100644 EvenOdd2.java
+ create mode 100644 Java _multithreading.docx
+ create mode 100644 LockDemo.java
+ create mode 100644 Main_thread.java
+ create mode 100644 Monitor_Lock_normallock.java
+ create mode 100644 OddEvenLock.java
+ create mode 100644 Reentrant24.java
+ create mode 100644 Reentrant_lock.java
+ create mode 100644 RunnableInterface.java
+ create mode 100644 Thread_Sync.java
+ create mode 100644 Thread_state.java
+ create mode 100644 Thread_state2.java
+ create mode 100644 Threadclass.java
+ create mode 100644 Ticket_Real.java
+ create mode 100644 Ticket_thread_synchronized.java
+ create mode 100644 Upcasting_java.java
+ create mode 100644 atomic.java
+ create mode 100644 avoid_deadlock.java
+ create mode 100644 bank_synchronized.java
+ create mode 100644 extends_class_implement.java
+ create mode 100644 java_multithread.docx
+ create mode 100644 method_overloading.docx
+ create mode 100644 rentrantLock22.java
+ create mode 100644 rentrantLock23.java
+ create mode 100644 static_synchronization.java
+ create mode 100644 syn_block.java
+ create mode 100644 syncComparisionall.java
+ create mode 100644 synchronization.java
+ create mode 100644 synchronized1_count.java
+ create mode 100644 synchronized_block.java
+ create mode 100644 synchronized_method.java
+ create mode 100644 uses_threadclass.java
+ create mode 100644 volatile_prog.java
+ create mode 100644 wait_notify_notifyall.java
+ create mode 100644 withSynchronizedBlock.java
+ create mode 100644 withoutSync.java
+
+D:\saurabh\Thread_program>git push origin main
+remote: Permission to NarsingPatil98/Thread_program.git denied to NarsingPatil9823.
+fatal: unable to access 'https://github.com/NarsingPatil98/Thread_program.git/': The requested URL returned error: 403
+
+D:\saurabh\Thread_program>git push --set-upstream origin main
+remote: Permission to NarsingPatil98/Thread_program.git denied to NarsingPatil9823.
+fatal: unable to access 'https://github.com/NarsingPatil98/Thread_program.git/': The requested URL returned error: 403
+
+D:\saurabh\Thread_program>dir
+ Volume in drive D is DATA
+ Volume Serial Number is 40E3-286C
+
+ Directory of D:\saurabh\Thread_program
+
+17-09-2025  16:46    <DIR>          .
+17-09-2025  16:44    <DIR>          ..
+16-09-2025  19:29             1,926 atomic.java
+16-09-2025  19:29             3,636 avoid_deadlock.java
+16-09-2025  19:29             2,803 bank_synchronized.java
+16-09-2025  19:29             3,176 CastingDemo.java
+17-09-2025  16:46             5,205 Date_Time_API.java
+16-09-2025  19:29                84 DeadLock2.java
+16-09-2025  19:29             5,043 DeadLock_Condition.java
+16-09-2025  19:29               460 Demo.java
+16-09-2025  19:29             1,680 EvenOdd2.java
+16-09-2025  19:29               635 extends_class_implement.java
+16-09-2025  19:29         1,657,360 Java _multithreading.docx
+16-09-2025  19:29         1,637,061 java_multithread.docx
+16-09-2025  19:29             4,519 LockDemo.java
+16-09-2025  19:29             1,959 Main_thread.java
+16-09-2025  19:29           445,440 method_overloading.docx
+16-09-2025  19:29             1,117 Monitor_Lock_normallock.java
+16-09-2025  19:29             6,789 OddEvenLock.java
+17-09-2025  16:44                62 README.md
+16-09-2025  19:29             2,159 Reentrant24.java
+16-09-2025  19:29             1,624 Reentrant_lock.java
+16-09-2025  19:29             1,121 rentrantLock22.java
+16-09-2025  19:29             1,117 rentrantLock23.java
+16-09-2025  19:29             1,457 RunnableInterface.java
+16-09-2025  19:29             1,596 static_synchronization.java
+16-09-2025  19:29             2,893 syncComparisionall.java
+16-09-2025  19:29             1,696 synchronization.java
+16-09-2025  19:29             2,494 synchronized1_count.java
+16-09-2025  19:29             1,102 synchronized_block.java
+16-09-2025  19:29               874 synchronized_method.java
+16-09-2025  19:29             1,786 syn_block.java
+16-09-2025  19:29             2,023 Threadclass.java
+16-09-2025  19:29             1,100 Thread_state.java
+16-09-2025  19:29             2,465 Thread_state2.java
+16-09-2025  19:29             1,275 Thread_Sync.java
+16-09-2025  19:29             2,595 Ticket_Real.java
+16-09-2025  19:29             2,341 Ticket_thread_synchronized.java
+16-09-2025  19:29             5,356 Upcasting_java.java
+16-09-2025  19:29             3,406 uses_threadclass.java
+16-09-2025  19:29             1,063 volatile_prog.java
+16-09-2025  19:29             3,438 wait_notify_notifyall.java
+16-09-2025  19:29             1,210 withoutSync.java
+16-09-2025  19:29             1,089 withSynchronizedBlock.java
+              42 File(s)      3,826,235 bytes
+               2 Dir(s)  986,128,764,928 bytes free
+
+D:\saurabh\Thread_program>cd Thread_program
+The system cannot find the path specified.
+
+D:\saurabh\Thread_program>git status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+
+D:\saurabh\Thread_program> git checkoutgit branch -r
+git: 'checkoutgit' is not a git command. See 'git --help'.
+
+D:\saurabh\Thread_program> git checkout branch -r
+error: unknown switch `r'
+usage: git checkout [<options>] <branch>
+   or: git checkout [<options>] [<branch>] -- <file>...
+
+    -b <branch>           create and checkout a new branch
+    -B <branch>           create/reset and checkout a branch
+    -l                    create reflog for new branch
+    --guess               second guess 'git checkout <no-such-branch>' (default)
+    --overlay             use overlay mode (default)
+    -q, --quiet           suppress progress reporting
+    --recurse-submodules[=<checkout>]
+                          control recursive updating of submodules
+    --progress            force progress reporting
+    -m, --merge           perform a 3-way merge with the new branch
+    --conflict <style>    conflict style (merge, diff3, or zdiff3)
+    -d, --detach          detach HEAD at named commit
+    -t, --track[=(direct|inherit)]
+                          set branch tracking configuration
+    -f, --force           force checkout (throw away local modifications)
+    --orphan <new-branch>
+                          new unparented branch
+    --overwrite-ignore    update ignored files (default)
+    --ignore-other-worktrees
+                          do not check if another worktree is holding the given ref
+    -2, --ours            checkout our version for unmerged files
+    -3, --theirs          checkout their version for unmerged files
+    -p, --patch           select hunks interactively
+    --ignore-skip-worktree-bits
+                          do not limit pathspecs to sparse entries only
+    --pathspec-from-file <file>
+                          read pathspec from file
+    --pathspec-file-nul   with --pathspec-from-file, pathspec elements are separated with NUL character
+
+
+D:\saurabh\Thread_program>git checkout -b narsing_feature_v2
+Switched to a new branch 'narsing_feature_v2'
+
+D:\saurabh\Thread_program>git add lambda1.java
+
+D:\saurabh\Thread_program>git commit -m "Added lambda1.java with thread example"
+[narsing_feature_v2 bcdf9af] Added lambda1.java with thread example
+ 1 file changed, 23 insertions(+)
+ create mode 100644 lambda1.java
+
+D:\saurabh\Thread_program>git branch
+  main
+* narsing_feature_v2
+
+D:\saurabh\Thread_program>git push origin narsing_feature_v2
+remote: Permission to NarsingPatil98/Thread_program.git denied to NarsingPatil9823.
+fatal: unable to access 'https://github.com/NarsingPatil98/Thread_program.git/': The requested URL returned error: 403
+
+D:\saurabh\Thread_program>git remote set-url origin git@github.com:NarsingPatil98/Thread_program.git
+
+D:\saurabh\Thread_program>git remote -v
+origin  git@github.com:NarsingPatil98/Thread_program.git (fetch)
+origin  git@github.com:NarsingPatil98/Thread_program.git (push)
+
+D:\saurabh\Thread_program>git push origin narsing_feature_v2
+ERROR: Permission to NarsingPatil98/Thread_program.git denied to narsing2001.
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+D:\saurabh\Thread_program>ssh -T git@github.com
+Hi narsing2001! You've successfully authenticated, but GitHub does not provide shell access.
+
+D:\saurabh\Thread_program>git config --global user.name Narsing Patil
+
+D:\saurabh\Thread_program>git config --global user.email
+narsingpatil205@gmail.com
+
+D:\saurabh\Thread_program>cat ~/.ssh/id_ed25519.pub
+'cat' is not recognized as an internal or external command,
+operable program or batch file.
+
+D:\saurabh\Thread_program>git push origin narsing_feature_v2
+ERROR: Permission to NarsingPatil98/Thread_program.git denied to narsing2001.
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+D:\saurabh\Thread_program>git remote set-url origin git@github-narsing98:NarsingPatil98/Thread_program.git
+
+D:\saurabh\Thread_program>git push origin narsing_feature_v2
+ssh: Could not resolve hostname github-narsing98: Name or service not known
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+D:\saurabh\Thread_program>git remote -v
+origin  git@github-narsing98:NarsingPatil98/Thread_program.git (fetch)
+origin  git@github-narsing98:NarsingPatil98/Thread_program.git (push)
+
+D:\saurabh\Thread_program>git remote set-url origin git@github-work:username/repository.git
+
+D:\saurabh\Thread_program>git remote set-url origin git@github-narsing98:NarsingPatil98/Thread_program.git
+
+D:\saurabh\Thread_program>ssh -T git@github-narsing98
+C:\\Users\\Narsing Patil/.ssh/config: line 4: Bad configuration option: identifyfile
+C:\\Users\\Narsing Patil/.ssh/config: terminating, 1 bad configuration options
+
+D:\saurabh\Thread_program>git config --global user.email
+narsingpatil205@gmail.com
+
+D:\saurabh\Thread_program>ssh -T git@github.com
+C:\\Users\\Narsing Patil/.ssh/config: line 4: Bad configuration option: identifyfile
+C:\\Users\\Narsing Patil/.ssh/config: terminating, 1 bad configuration options
+
+D:\saurabh\Thread_program>ssh -T git@github.com
+Hi NarsingPatil98! You've successfully authenticated, but GitHub does not provide shell access.
+
+D:\saurabh\Thread_program>git branch
+  main
+* narsing_feature_v2
+
+D:\saurabh\Thread_program>git push origin narsing_feature_v2
+no such identity: /c/Users/Narsing Patil/.ssh/id_ed25519_narsing98: No such file or directory
+git@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+
+D:\saurabh\Thread_program>ssh-keygen -t ed25519 -C "narsingpatil205+work@gmail.com" -f ~/.ssh/id_ed25519_narsing98
+Generating public/private ed25519 key pair.
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Saving key "~/.ssh/id_ed25519_narsing98" failed: No such file or directory
+
+D:\saurabh\Thread_program>ssh-add ~/.ssh/id_ed25519_narsing98
+Error connecting to agent: No such file or directory
+
+D:\saurabh\Thread_program>cd Thread_program
+The system cannot find the path specified.
+
+D:\saurabh\Thread_program>git remote -v
+origin  git@github-narsing98:NarsingPatil98/Thread_program.git (fetch)
+origin  git@github-narsing98:NarsingPatil98/Thread_program.git (push)
+
+D:\saurabh\Thread_program>git remote set-url origin git@github-narsing98:NarsingPatil98/Thread_program.git
+
+D:\saurabh\Thread_program>git remote -v
+origin  git@github-narsing98:NarsingPatil98/Thread_program.git (fetch)
+origin  git@github-narsing98:NarsingPatil98/Thread_program.git (push)
+
+D:\saurabh\Thread_program>git push origin narsing_feature_v2
+Enumerating objects: 47, done.
+Counting objects: 100% (47/47), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (46/46), done.
+Writing objects: 100% (46/46), 2.10 MiB | 1.03 MiB/s, done.
+Total 46 (delta 2), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (2/2), done.
+remote:
+remote: Create a pull request for 'narsing_feature_v2' on GitHub by visiting:
+remote:      https://github.com/NarsingPatil98/Thread_program/pull/new/narsing_feature_v2
+remote:
+To github-narsing98:NarsingPatil98/Thread_program.git
+ * [new branch]      narsing_feature_v2 -> narsing_feature_v2
+
+D:\saurabh\Thread_program>

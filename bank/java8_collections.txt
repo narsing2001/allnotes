@@ -1,0 +1,1139 @@
+🔹 1. COLLECTIONS CLASS (JAVA.UTIL.COLLECTIONS)
+======================================================================================================================================================================================
+THIS IS A UTILITY CLASS WITH STATIC METHODS FOR OPERATING ON COLLECTIONS.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+✅ Common Methods:
+
+sort(List<T> list)
+
+sort(List<T> list, Comparator<? super T> c)
+
+binarySearch(List<? extends Comparable<? super T>> list, T key)
+
+reverse(List<?> list)
+
+shuffle(List<?> list)
+
+swap(List<?> list, int i, int j)
+
+min(Collection<? extends T> coll)
+
+max(Collection<? extends T> coll)
+
+frequency(Collection<?> c, Object o)
+
+disjoint(Collection<?> c1, Collection<?> c2)
+
+copy(List<? super T> dest, List<? extends T> src)
+
+fill(List<? super T> list, T obj)
+
+nCopies(int n, T o)
+
+unmodifiableList(List<? extends T> list) (similar for Set/Map)
+
+synchronizedList(List<T> list) (similar for Set/Map)
+
+singleton(T o) (singleton collection)
+
+🏢 Example:
+import java.util.*;
+
+public class CollectionsExample {
+    public static void main(String[] args) {
+        List<Integer> numbers = new ArrayList<>(Arrays.asList(5, 3, 8, 1));
+        
+        Collections.sort(numbers); // [1, 3, 5, 8]
+        System.out.println("Sorted: " + numbers);
+
+        Collections.reverse(numbers); // [8, 5, 3, 1]
+        System.out.println("Reversed: " + numbers);
+
+        System.out.println("Max: " + Collections.max(numbers));
+        System.out.println("Frequency of 5: " + Collections.frequency(numbers, 5));
+    }
+}
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+🔹 2. COLLECTORS CLASS (JAVA.UTIL.STREAM.COLLECTORS)
+======================================================================================================================================================================================
+
+THIS PROVIDES FACTORY METHODS FOR CREATING COLLECTORS (USED IN TERMINAL STREAM OPERATIONS).
+
+✅ Common Methods:
+
+toList()
+
+toSet()
+
+toMap(Function keyMapper, Function valueMapper)
+
+toConcurrentMap(...)
+
+joining()
+
+joining(CharSequence delimiter)
+
+joining(CharSequence delimiter, CharSequence prefix, CharSequence suffix)
+
+counting()
+
+summingInt(ToIntFunction mapper)
+
+summingDouble(ToDoubleFunction mapper)
+
+summingLong(ToLongFunction mapper)
+
+averagingInt(ToIntFunction mapper)
+
+averagingDouble(ToDoubleFunction mapper)
+
+averagingLong(ToLongFunction mapper)
+
+groupingBy(Function classifier)
+
+groupingBy(Function classifier, Collector downstream)
+
+groupingByConcurrent(...)
+
+partitioningBy(Predicate predicate)
+
+partitioningBy(Predicate predicate, Collector downstream)
+
+reducing(BinaryOperator accumulator)
+
+reducing(T identity, Function mapper, BinaryOperator combiner)
+
+mapping(Function mapper, Collector downstream)
+
+collectingAndThen(Collector, Function finisher)
+
+🏢 Example:
+import java.util.*;
+import java.util.stream.*;
+import static java.util.stream.Collectors.*;
+
+public class CollectorsExample {
+    public static void main(String[] args) {
+        List<String> employees = Arrays.asList("John", "Alice", "Bob", "John");
+
+        // Count frequency
+        Map<String, Long> freq = employees.stream()
+                .collect(groupingBy(e -> e, counting()));
+        System.out.println(freq); // {Bob=1, John=2, Alice=1}
+
+        // Join names
+        String names = employees.stream()
+                .collect(joining(", ", "[", "]"));
+        System.out.println(names); // [John, Alice, Bob, John]
+
+        // Partition by length > 3
+        Map<Boolean, List<String>> partition = employees.stream()
+                .collect(partitioningBy(e -> e.length() > 3));
+        System.out.println(partition);
+    }
+}
+===================================================================================================================================================================================
+🔹 3. STREAM INTERFACE (JAVA.UTIL.STREAM.STREAM)
+=================================================================================================================================================================================
+
+STREAMS ARE USED FOR FUNCTIONAL-STYLE OPERATIONS ON COLLECTIONS.
+
+✅ INTERMEDIATE OPERATIONS (RETURN STREAM AGAIN):
+---------------------------------------------------
+
+filter(Predicate<? super T> predicate)
+
+map(Function<? super T, ? extends R> mapper)
+
+flatMap(Function<? super T, ? extends Stream<? extends R>> mapper)
+
+distinct()
+
+sorted()
+
+sorted(Comparator<? super T> comparator)
+
+peek(Consumer<? super T> action)
+
+limit(long maxSize)
+
+skip(long n)
+
+
+=====================================================================
+
+✅ TERMINAL OPERATIONS (PRODUCE RESULT):
+=====================================================================
+
+forEach(Consumer<? super T> action)
+
+forEachOrdered(Consumer<? super T> action)
+
+toArray()
+
+toArray(IntFunction<A[]> generator)
+
+reduce(BinaryOperator<T> accumulator)
+
+reduce(T identity, BinaryOperator<T> accumulator)
+
+reduce(U identity, BiFunction<U,? super T,U> accumulator, BinaryOperator<U> combiner)
+
+collect(Collector<? super T,A,R> collector)
+
+min(Comparator<? super T> comparator)
+
+max(Comparator<? super T> comparator)
+
+count()
+
+anyMatch(Predicate<? super T> predicate)
+
+allMatch(Predicate<? super T> predicate)
+
+noneMatch(Predicate<? super T> predicate)
+
+findFirst()
+
+findAny()
+
+
+
+==================================================================================================
+✅ STATIC FACTORY METHODS:
+==================================================================================================
+
+Stream.of(T... values)
+
+Stream.ofNullable(T t) (Java 9+)
+
+Stream.empty()
+
+Stream.generate(Supplier<T> s)
+
+Stream.iterate(T seed, UnaryOperator<T> f)
+
+Stream.concat(Stream a, Stream b)
+
+builder()
+
+🏢 Example:
+import java.util.*;
+import java.util.stream.*;
+
+public class StreamExample {
+    public static void main(String[] args) {
+        List<Integer> numbers = Arrays.asList(5, 10, 15, 20, 25);
+
+        // Filter and map
+        List<Integer> result = numbers.stream()
+                .filter(n -> n % 10 == 0)   // keep multiples of 10
+                .map(n -> n / 10)           // divide by 10
+                .collect(Collectors.toList());
+        System.out.println(result); // [1, 2]
+
+        // Reduce sum
+        int sum = numbers.stream()
+                .reduce(0, Integer::sum);
+        System.out.println("Sum = " + sum);
+
+        // Find max
+        numbers.stream()
+                .max(Integer::compare)
+                .ifPresent(max -> System.out.println("Max = " + max));
+    }
+}
+
+
+✅ Summary Table
+
+Class / Interface	Purpose	Example Use
+Collections	Utility methods for Lists/Sets/Maps	Sort, search, synchronize, unmodifiable
+Collectors	Factory for collecting stream results	toList, groupingBy, joining
+Stream	Functional pipeline API	filter, map, reduce, collect
+==========================================================================================================================================================================================
+🔹 1. COLLECTIONS (JAVA.UTIL.COLLECTIONS)
+-----------------------------------------------
+
+Utility class (all static methods) for operating on collections.
+
+Sorting & Searching
+List<Integer> nums = Arrays.asList(5, 3, 8, 1);
+
+// sort (natural order)
+Collections.sort(nums);  
+System.out.println(nums); // [1, 3, 5, 8]
+
+// sort with comparator (descending)
+Collections.sort(nums, Comparator.reverseOrder()); 
+System.out.println(nums); // [8, 5, 3, 1]
+
+// binarySearch
+int idx = Collections.binarySearch(nums, 5);  
+System.out.println("Index of 5: " + idx);  
+
+Reverse / Shuffle / Swap
+Collections.reverse(nums); // [1, 3, 5, 8]
+Collections.shuffle(nums); // random order
+Collections.swap(nums, 0, 2); // swap index 0 and 2
+
+Min / Max / Frequency / Disjoint
+System.out.println(Collections.min(nums));  
+System.out.println(Collections.max(nums));  
+System.out.println(Collections.frequency(nums, 5));  
+System.out.println(Collections.disjoint(nums, Arrays.asList(100,200))); // true
+
+Copy / Fill / nCopies
+List<String> src = Arrays.asList("A","B");
+List<String> dest = new ArrayList<>(Arrays.asList("","",""));
+Collections.copy(dest, src);  
+System.out.println(dest); // [A, B, ""]
+
+Collections.fill(dest, "X"); // [X, X, X]
+
+List<String> repeated = Collections.nCopies(3, "Hello");
+System.out.println(repeated); // [Hello, Hello, Hello]
+
+Unmodifiable / Synchronized / Singleton
+List<Integer> unmod = Collections.unmodifiableList(nums);
+// unmod.add(10); // throws UnsupportedOperationException
+
+List<Integer> syncList = Collections.synchronizedList(new ArrayList<>());
+syncList.add(1);
+
+Set<String> single = Collections.singleton("One");
+System.out.println(single); // [One]
+
+========================================================================================================================================================================================
+🔹 2. Collectors (java.util.stream.Collectors)
+========================================================
+
+Factory methods for Stream.collect().
+
+toList / toSet / toMap
+List<String> names = Arrays.asList("John", "Alice", "Bob");
+
+// toList
+List<String> list = names.stream().collect(Collectors.toList());
+
+// toSet
+Set<String> set = names.stream().collect(Collectors.toSet());
+
+// toMap
+Map<String, Integer> map = names.stream()
+    .collect(Collectors.toMap(n -> n, n -> n.length()));
+System.out.println(map); // {John=4, Alice=5, Bob=3}
+
+toConcurrentMap
+Map<String, Integer> cmap = names.stream()
+    .collect(Collectors.toConcurrentMap(n -> n, String::length));
+
+joining
+String joined = names.stream().collect(Collectors.joining(", "));
+System.out.println(joined); // John, Alice, Bob
+
+String wrapped = names.stream()
+    .collect(Collectors.joining(", ", "[", "]"));
+System.out.println(wrapped); // [John, Alice, Bob]
+
+counting / summing / averaging
+List<Integer> nums = Arrays.asList(10, 20, 30);
+
+long count = nums.stream().collect(Collectors.counting());  
+int sum = nums.stream().collect(Collectors.summingInt(x -> x));  
+double avg = nums.stream().collect(Collectors.averagingInt(x -> x));
+
+System.out.println(count + " " + sum + " " + avg);
+
+groupingBy
+Map<Integer, List<String>> groupByLength = names.stream()
+    .collect(Collectors.groupingBy(String::length));
+System.out.println(groupByLength);
+// {3=[Bob], 4=[John], 5=[Alice]}
+
+partitioningBy
+Map<Boolean, List<String>> partition = names.stream()
+    .collect(Collectors.partitioningBy(n -> n.length() > 3));
+System.out.println(partition);
+// {false=[Bob], true=[John, Alice]}
+
+reducing
+int sum2 = nums.stream()
+    .collect(Collectors.reducing(0, (a, b) -> a + b));
+System.out.println(sum2);
+
+mapping
+List<Integer> lengths = names.stream()
+    .collect(Collectors.mapping(String::length, Collectors.toList()));
+System.out.println(lengths); // [4, 5, 3]
+
+collectingAndThen
+List<String> unmodifiableNames = names.stream()
+    .collect(Collectors.collectingAndThen(Collectors.toList(), 
+                                          Collections::unmodifiableList));
+
+
+
+✅ That covers all Collectors methods.
+-------------------------------------------------------------------------
+🔹 3. STREAM (JAVA.UTIL.STREAM.STREAM)
+======================================================================================================================
+filter / map / flatMap
+List<String> data = Arrays.asList("a", "bb", "ccc");
+
+// filter
+data.stream().filter(s -> s.length() > 1).forEach(System.out::println);
+
+// map
+data.stream().map(String::toUpperCase).forEach(System.out::println);
+
+// flatMap (split strings to chars)
+data.stream().flatMap(s -> Arrays.stream(s.split("")))
+    .forEach(System.out::print); // abbccc
+
+distinct / sorted
+List<Integer> list = Arrays.asList(5, 1, 2, 2, 3);
+
+list.stream().distinct().forEach(System.out::println); // 5,1,2,3
+list.stream().sorted().forEach(System.out::println);   // 1,2,2,3,5
+
+peek / limit / skip
+list.stream().peek(n -> System.out.println("Debug: " + n))
+    .limit(3).skip(1)
+    .forEach(System.out::println);
+
+forEach / toArray / reduce
+list.stream().forEach(System.out::println);
+
+Object[] arr = list.stream().toArray();
+
+int sum = list.stream().reduce(0, Integer::sum);
+System.out.println("Sum = " + sum);
+
+min / max / count
+System.out.println(list.stream().min(Integer::compare).get());
+System.out.println(list.stream().max(Integer::compare).get());
+System.out.println(list.stream().count());
+
+anyMatch / allMatch / noneMatch
+System.out.println(list.stream().anyMatch(n -> n > 4)); // true
+System.out.println(list.stream().allMatch(n -> n > 0)); // true
+System.out.println(list.stream().noneMatch(n -> n < 0)); // true
+
+findFirst / findAny
+System.out.println(list.stream().findFirst().get()); 
+System.out.println(list.parallelStream().findAny().get()); 
+
+Static methods
+Stream.of(1,2,3).forEach(System.out::println);
+Stream.empty().forEach(System.out::println);
+
+Stream.generate(() -> "Hi").limit(3).forEach(System.out::println);
+
+Stream.iterate(1, n -> n+1).limit(5).forEach(System.out::println);
+
+Stream.concat(Stream.of(1,2), Stream.of(3,4)).forEach(System.out::println);
+
+
+✅ Now we covered:
+
+Collections → All static utility methods
+
+Collectors → All factory methods for collect()
+
+Stream → Intermediate, terminal, and static methods
+===================================================================================================================================
+🔹 1. Collections (Utility Class)
+
+All methods here are static helpers for operating on List, Set, Map.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Method                         Description                                                               Example
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+sort(list)	                   Sorts list in natural order (useful for employee IDs, dates).	         Collections.sort(empIds);
+sort(list, comparator)	       Custom sorting (salary descending, name alphabetical).	                 Collections.sort(emps, Comparator.comparing(E::getSalary).reversed());
+binarySearch(list, key)        Fast lookup in sorted data (search customer ID).	                         int idx = Collections.binarySearch(ids, 101);
+reverse(list)	               Reverse order (e.g., show latest transactions first).                     Collections.reverse(history);
+shuffle(list)	               Randomize order (lottery, random quiz questions).	                     Collections.shuffle(questions);
+swap(list, i, j)	           Swap elements (useful in custom sorting logic).	                         Collections.swap(list, 0, 1);
+min(collection)	               Get smallest value (find min stock price).	                             Collections.min(stockPrices);
+max(collection)	               Get largest value (find max salary).	                                     Collections.max(salaries);
+frequency(coll, obj)	       Count occurrences (how many times a product was sold).	                 Collections.frequency(sales, "iPhone");
+disjoint(c1, c2)	           Check if two collections have no elements in common.	                     Collections.disjoint(teamA, teamB);
+copy(dest, src)	               Copy data from one list to another.	                                     Collections.copy(backupList, activeList);
+fill(list, obj)	               Fill list with single value (initialize test data).	                     Collections.fill(slots, "EMPTY");
+nCopies(n, obj)	               Create immutable list with repeated values.	                             List<String> blanks = Collections.nCopies(5, "-");
+unmodifiableList(list)	       Make read-only view (prevent client modifications).	                     List<E> safe = Collections.unmodifiableList(data);
+synchronizedList(list)	       Thread-safe wrapper (multi-threaded env).	                             List<E> sync = Collections.synchronizedList(new ArrayList<>());
+singleton(obj)      	       Create a collection with just one element (config constants).             Set<String> config = Collections.singleton("DEFAULT");
+
+===================================================================================================================================================================================
+🔹 2. Collectors (Factory Methods for Stream Collect)
+
+Used in Stream.collect() to produce results (aggregation, grouping, partitioning).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Method	                      Use (Corporate Context)	                                                 Example
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+toList()	                    Convert stream → list (common).	                                   List<String> names = stream.collect(toList());
+toSet()	                        Convert stream → set (remove duplicates).	                       Set<String> unique = stream.collect(toSet());
+toMap(k, v)	                    Collect into map (employeeName → salary).	                       Map<String,Integer> map = emps.stream().collect(toMap(E::getName, E::getSalary));
+toConcurrentMap(k, v)	        Same but thread-safe (parallel streams).	                       Useful in high-volume logs.
+joining()	                    Concatenate strings.	                                           names.stream().collect(joining(", "));
+counting()	                    Count elements (how many customers bought product).	               long cnt = sales.stream().collect(counting());
+summingInt(fn)	                Sum integers (total sales amount).	                               int total = sales.stream().collect(summingInt(Sale::getAmount));
+averagingInt(fn)	            Average value (avg marks of students).	                           double avg = marks.stream().collect(averagingInt(M::getScore));
+groupingBy(classifier)	        Group by key (employees by dept).	                               Map<String,List<E>> byDept = emps.stream().collect(groupingBy(E::getDept));
+partitioningBy(predicate)       Split into two groups (salary > 50k vs ≤ 50k).	                   Map<Boolean,List<E>> partition = emps.stream().collect(partitioningBy(e->e.getSalary()>50000));
+reducing()	                    General reduction (combine manually).	                           int total = nums.stream().collect(reducing(0,(a,b)->a+b));
+mapping(fn, collector)	        Transform before collecting.	                                   names.stream().collect(mapping(String::length,toList()));
+collectingAndThen(c, finisher)	Apply transformation after collecting (e.g., make unmodifiable).   emps.stream().collect(collectingAndThen(toList(), Collections::unmodifiableList));
+====================================================================================================================================================================================
+
+🔹 3. STREAM (FUNCTIONAL API)
+=====================================================================================================================================================================================
+
+Streams are pipelines for data processing.
+
+Intermediate Operations (return Stream)
+
+Used to transform/filter data.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Method	                                          Use	                                     Example
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+filter(predicate)	                    Keep only matching data.	                       emps.stream().filter(e -> e.getSalary() > 50000)
+map(fn)	                                Transform each element.	                           names.stream().map(String::toUpperCase)
+flatMap(fn)	                            Flatten nested structures.	                       orders.stream().flatMap(o -> o.getItems().stream())
+distinct()	                            Remove duplicates.	                               nums.stream().distinct()
+sorted()	                            Sort natural order.	                               emps.stream().sorted()
+sorted(comparator) Sort custom.	        emps.stream().                                     sorted(Comparator.comparing(E::getSalary))
+peek(consumer)	                        Debug/log elements without changing pipeline.	  .peek(System.out::println)
+limit(n)	                            Take first n.	                                   orders.stream().limit(10)
+skip(n)	                                Skip first n.	                                   orders.stream().skip(5)
+======================================================================================================================================================================================
+🔹.TERMINAL OPERATIONS (PRODUCE RESULT)
+----------------------------------------
+
+End of pipeline → actual result.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Method	                                   Use	                                                   Example
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+forEach(consumer)	                Perform action for each.	                           emps.stream().forEach(System.out::println);
+forEachOrdered()	                reserve order (parallel streams).	                   parallelStream.forEachOrdered(...)
+toArray()	                        Convert to array.	                                   Object[] arr = stream.toArray();
+reduce(...)	                        Aggregate manually.	                                   int sum = nums.stream().reduce(0, Integer::sum);
+collect(...)	                    Use Collectors.	                                       emps.stream().collect(toList());
+min(comparator)	                    Find min element.	                                   emps.stream().min(Comparator.comparing(E::getSalary))
+max(comparator)	                    Find max element.	                                   emps.stream().max(...)
+count()	                            Count elements.	                                       emps.stream().count()
+anyMatch(predicate)	                True if any matches.	                               emps.stream().anyMatch(e->e.getSalary()>100000)
+allMatch(predicate)	                True if all match.	                                   emps.stream().allMatch(e->e.getSalary()>30000)
+noneMatch(predicate)	            True if none match.	                                   emps.stream().noneMatch(e->e.isRetired())
+findFirst()	                        First element.	                                       emps.stream().findFirst()
+findAny()	                        Any element (parallel streams).	                       emps.parallelStream().findAny()
+============================================================================================================================================================================
+Static Factory Methods
+
+Used to create streams.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Method	                        Use	                                                               Example
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Stream.of(...)	               Create from values.	                                        Stream.of(1,2,3)
+Stream.empty()	               Empty stream.	                                            Stream.empty()
+Stream.ofNullable(obj)	       Single or empty (avoid null).	                            Stream.ofNullable(user)
+Stream.generate(supplier)	   Infinite stream of generated values.	                        Stream.generate(Math::random).limit(5)
+Stream.iterate(seed, fn)	   Infinite sequence.	                                        Stream.iterate(1, n->n+1).limit(5)
+Stream.concat(s1,s2)	       Combine streams.	                                            Stream.concat(Stream.of(1,2),Stream.of(3,4))
+builder()	                   Build custom stream.	                                        Stream.<String>builder().add("a").add("b").build()
+
+✅ Big Picture Uses:
+
+Collections → low-level helpers (sort, search, sync, unmodifiable).
+
+Collectors → final result transformations after a stream.
+
+Stream → pipeline for filtering, mapping, reducing data.
+=====================================================================================================================================================================================
+
+
+
+
+
+
+======================================================================================================================================================================================
+🔹 1. COLLECTIONS – MISSING / RARELY MENTIONED
+======================================================
+1).Collections.rotate(list, distance) → Rotates elements (useful for shifting data in scheduling).
+
+List<Integer> l = Arrays.asList(1,2,3,4,5);
+Collections.rotate(l, 2); // [4,5,1,2,3]
+----------------------------------------------------------------------------------------------------------------------------------------
+2).Collections.replaceAll(list, oldVal, newVal) → Replace all occurrences.
+
+List<String> l = new ArrayList<>(Arrays.asList("A","B","A"));
+Collections.replaceAll(l, "A", "X"); // [X,B,X]
+----------------------------------------------------------------------------------------------------------------------------------------
+
+3).Collections.emptyList(), emptySet(), emptyMap() → Immutable empty collections (used instead of null).
+
+List<String> l = Collections.emptyList(); // safe instead of null
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+4).Collections.singletonList(obj), singletonMap(k,v) → Single element collection/map.
+
+Map<String,Integer> map = Collections.singletonMap("ID", 1001);
+=======================================================================================================================================================================================
+
+
+
+
+✅ WHY IMPORTANT? — IN REAL PROJECTS, RETURNING EMPTY COLLECTIONS INSTEAD OF NULL IS A BEST PRACTICE.
+----------------------------------------------------------------------------------------------------------
+🔹 2. COLLECTORS – MISSING / RARELY USED
+=====================================================================================================================================================================================
+TOUNMODIFIABLELIST(), TOUNMODIFIABLESET(), TOUNMODIFIABLEMAP() (JAVA 10) → CREATE IMMUTABLE COLLECTIONS DIRECTLY.
+
+1).tounmodifiablelist();
+------
+var list = List.of("A","B","C"); // or using stream:
+var result = list.stream().collect(Collectors.toUnmodifiableList());
+------
+teeing(downstream1, downstream2, merger) (Java 12) → Combine two collectors into one.
+//SAY teeing LETS YOU COMBINE TWO COLLECTORS INTO ONE FINAL RESULT IN A SINGLE PASS.
+
+record Stats(int sum, double avg) {}
+Stats s = Stream.of(1,2,3,4,5)
+    .collect(Collectors.teeing(
+        Collectors.summingInt(i->i),
+        Collectors.averagingInt(i->i),
+        Stats::new
+    ));
+
+System.out.println(stats); // Stats[sum=15, avg=3.0]
+
+
+✅ Why important? — Modern interviewers expect you to know Java 9+ and 10+ collectors, especially teeing.
+======================================================================================================================================================================================
+
+
+🔹 3. STREAM – MISSING / ADVANCED
+=================================
+
+Short-circuiting terminal ops (already covered some):
+
+findFirst()
+
+findAny()
+
+anyMatch()
+
+allMatch()
+
+noneMatch()
+------------------
+Closeable streams:
+------------------
+stream.close() → Needed when you use streams backed by IO (e.g., Files.lines(path)).
+
+DropWhile / TakeWhile (Java 9) → Work like SQL LIMIT/OFFSET on ordered streams.
+1).
+Stream.of(1,2,3,4,5)
+      .takeWhile(n -> n < 4) // [1,2,3]
+      .forEach(System.out::println);
+---------------------
+2).
+Stream.of(1,2,3,4,5)
+      .dropWhile(n -> n < 4) // [4,5]
+      .forEach(System.out::println);
+---------------------
+Stream.iterate with Predicate (Java 9) → Controlled infinite stream.
+3).
+Stream.iterate(1, n -> n < 10, n -> n+2)
+      .forEach(System.out::println); // 1,3,5,7,9
+---------------------
+Stream.toList() (Java 16) → Preferred over collect(Collectors.toList()) (returns unmodifiable list).
+
+//Use stream.toList()                IF YOU WANT A READ-ONLY RESULT (IMMUTABLE COLLECTION).
+//Use collect(Collectors.toList())   IF YOU NEED TO MODIFY THE LIST LATER.
+
+var nums = Stream.of(1,2,3).toList();
+---------------------------------------------------------------------------------------------------------------
+PARALLEL STREAMS: parallelStream() & .parallel() for concurrent data processing.
+----
+int sum = nums.parallelStream().reduce(0, Integer::sum);
+-----------------------------------------------------------------------------------------------------------------
+
+✅ WHY IMPORTANT? — These newer Stream methods (takeWhile, dropWhile, iterate with predicate, toList()) are hot interview questions since Java 9–17.
+
+🔹Summary of Methods Developers Often Miss
+
+Collections: rotate, replaceAll, emptyList/set/map, singletonList/map.
+-----------
+
+Collectors: toUnmodifiableList/Set/Map, teeing.
+-----------
+
+Stream: dropWhile, takeWhile, iterate(predicate), toList(), close(), parallel streams.
+
+
+
+======================================================================================================================================================================================
+👉 IF YOU’RE ASKED AS A 2+ YEAR DEVELOPER:
+-----------------------------------------
+They expect Java 8 mastery (Streams, Collectors, Collections basics).
+But they also check Java 9+ familiarity (like takeWhile, dropWhile, toUnmodifiableList, teeing, Stream.toList()).
+Would you like me to now create a complete cheat-sheet PDF (Collections + Collectors + Stream with uses + examples + Java version introduced) so you can use it as a study + interview guide?
+
+
+Perfect 👍 — let’s go deep-dive and explain each method one by one with:
+
+📌 What it does
+
+🏢 When/Why you’d use it (corporate context)
+💻 Example code
+I’ll structure this into Collections → Collectors → Stream.
+--------------------------
+🔹 1. Collections Methods (java.util.Collections)
+------------------------
+i).sort(list)
+
+📌 Sorts a list in natural order (ascending).
+🏢 Use: Sorting employee IDs, customer names, transaction amounts.
+
+List<Integer> ids = Arrays.asList(104, 102, 103);
+Collections.sort(ids);
+System.out.println(ids); // [102, 103, 104]
+...........................................................................................................................................................................................................................................................................
+
+ii).sort(list, comparator)
+
+📌 Sorts with custom comparator.
+🏢 Use: Sorting employees by salary or by joining date.
+
+List<String> names = Arrays.asList("Bob", "Alice", "John");
+Collections.sort(names, Comparator.reverseOrder());
+System.out.println(names); // [John, Bob, Alice]
+..........................................................................................................................................................................................................................................................................
+iii).binarySearch(list, key)
+
+📌 Searches sorted list using binary search.
+🏢 Use: Fast lookup of product ID from a catalog.
+
+List<Integer> ids = Arrays.asList(101, 102, 103);
+Collections.sort(ids);
+int idx = Collections.binarySearch(ids, 102);
+System.out.println(idx); // 1
+..............................................................................................................................................................................................................................................................
+iV).reverse(list)
+
+📌 Reverses order.
+🏢 Use: Show recent transactions first.
+
+List<Integer> nums = Arrays.asList(1, 2, 3);
+Collections.reverse(nums); // [3,2,1]
+.......................................................................................................................................................................................................................................................................
+
+v).shuffle(list)
+
+📌 Randomly shuffles order.
+🏢 Use: Randomize quiz questions or lottery draw.
+
+List<Integer> nums = Arrays.asList(1,2,3,4);
+Collections.shuffle(nums);
+System.out.println(nums);
+......................................................................................................................................................................................................................................................
+
+vi).swap(list, i, j)
+
+📌 Swap two elements.
+🏢 Use: Needed in custom sorting/swapping algorithms.
+
+List<String> l = new ArrayList<>(Arrays.asList("A","B","C"));
+Collections.swap(l, 0, 2);
+System.out.println(l); // [C, B, A]
+.......................................................................................................................................................................
+
+vii).rotate(list, distance)
+
+📌 Rotates elements by distance.
+🏢 Use: Shifting scheduling rosters.
+
+List<Integer> nums = Arrays.asList(1,2,3,4,5);
+Collections.rotate(nums, 2); // [4,5,1,2,3]
+......................................................................................................................................................................
+
+viii).replaceAll(list, oldVal, newVal)
+
+📌 Replace all occurrences of a value.
+🏢 Use: Update status values across list.
+
+List<String> l = new ArrayList<>(Arrays.asList("PENDING","PENDING","DONE"));
+Collections.replaceAll(l, "PENDING", "IN_PROGRESS");
+System.out.println(l); // [IN_PROGRESS, IN_PROGRESS, DONE]
+........................................................................................................................................................................
+
+ix).min(collection) / max(collection)
+
+📌 Get smallest/largest element.
+🏢 Use: Find lowest/highest salary.
+
+List<Integer> salaries = Arrays.asList(3000, 5000, 7000);
+System.out.println(Collections.min(salaries)); // 3000
+System.out.println(Collections.max(salaries)); // 7000
+......................................................................................................................................................................
+
+x).frequency(coll, obj)
+
+📌 Count occurrences.
+🏢 Use: How many times a product was sold.
+
+List<String> sales = Arrays.asList("iPhone","iPhone","Samsung");
+System.out.println(Collections.frequency(sales, "iPhone")); // 2
+.....................................................................................................................................................................
+
+xi).disjoint(c1, c2)
+
+📌 Check if collections have no elements in common.
+🏢 Use: Ensure no employee in two projects at once.
+
+List<String> t1 = Arrays.asList("A","B");
+List<String> t2 = Arrays.asList("C","D");
+System.out.println(Collections.disjoint(t1, t2)); // true
+....................................................................................................................................................................
+
+xii).copy(dest, src)
+
+📌 Copy contents.
+🏢 Use: Backup data into another list.
+
+List<String> src = Arrays.asList("A","B");
+List<String> dest = new ArrayList<>(Arrays.asList("X","Y","Z"));
+Collections.copy(dest, src);
+System.out.println(dest); // [A,B,Z]
+......................................................................................................................................................................
+
+xiii).fill(list, obj)
+
+📌 Replace all elements with one value.
+🏢 Use: Reset values.
+
+List<String> l = new ArrayList<>(Arrays.asList("A","B"));
+Collections.fill(l, "X");
+System.out.println(l); // [X,X]
+......................................................................................................................................................................
+xiv).nCopies(n, obj)
+
+📌 Creates immutable list with repeated values.
+🏢 Use: Default placeholders.
+
+List<String> l = Collections.nCopies(3, "NA");
+System.out.println(l); // [NA,NA,NA]
+.....................................................................................................................................................................
+
+xv).emptyList()/emptySet()/emptyMap()
+
+📌 Immutable empty collections.
+🏢 Use: Return safe empty instead of null.
+
+List<String> l = Collections.emptyList();
+..................................................................................................................................................................
+
+xvi)singleton(obj), singletonList(obj), singletonMap(k,v)
+
+📌 Collections with one element.
+🏢 Use: Config constants.
+
+Set<String> single = Collections.singleton("DEFAULT");
+Map<String,Integer> map = Collections.singletonMap("ID",100);
+
+1).unmodifiableList/set/map
+
+📌 Read-only view.
+🏢 Use: Expose data safely to clients.
+
+List<String> l = new ArrayList<>(Arrays.asList("A","B"));
+List<String> unmod = Collections.unmodifiableList(l);
+
+2.synchronizedList/set/map
+
+📌 Thread-safe wrapper.
+🏢 Use: Multi-threaded environment.
+
+List<Integer> syncList = Collections.synchronizedList(new ArrayList<>());
+
+=====================================================================================================================================================================
+
+
+
+
+
+🔹 2. COLLECTORS METHODS (java.util.stream.Collectors)
+
+toList() / toSet() / toMap()
+-----------------------------------------------------------
+
+📌 Convert to list/set/map.
+🏢 Use: Convert stream results into collection.
+
+1).List<String> list = names.stream().collect(Collectors.toList());
+2).Set<String> set = names.stream().collect(Collectors.toSet());
+3).Map<String,Integer> map = names.stream().collect(Collectors.toMap(n->n,n->n.length()));
+.....................................................................................................................................................................
+4).toUnmodifiableList/Set/Map (Java 10)
+
+📌 Immutable collections directly.
+🏢 Use: Prevent accidental modification.
+
+var list = names.stream().collect(Collectors.toUnmodifiableList());
+..........................................................................................................................................................................
+5).joining()
+
+📌 Concatenate strings.
+🏢 Use: CSV export of employee names.
+
+String joined = names.stream().collect(Collectors.joining(", "));
+....................................................................................................................................................................
+
+6).counting()
+
+📌 Count elements.
+🏢 Use: How many employees in a dept.
+
+long count = names.stream().collect(Collectors.counting());
+....................................................................................................................................................................
+
+7).summingInt/Long/Double
+
+📌 Sum values.
+🏢 Use: Total sales.
+
+int total = sales.stream().collect(Collectors.summingInt(Sale::getAmount));
+......................................................................................................................................................................
+
+8).averagingInt/Long/Double
+
+📌 Average values.
+🏢 Use: Average salary.
+
+double avg = emps.stream().collect(Collectors.averagingInt(E::getSalary));
+.....................................................................................................................................................................
+
+9).groupingBy(fn)
+
+📌 Group data.
+🏢 Use: Employees grouped by dept.
+
+Map<String,List<Employee>> byDept = emps.stream().collect(Collectors.groupingBy(E::getDept));
+.....................................................................................................................................................................
+
+10).partitioningBy(predicate)
+
+📌 Split into two groups.
+🏢 Use: Salary > 50k vs ≤ 50k.
+
+Map<Boolean,List<Employee>> highSalary = emps.stream()
+    .collect(Collectors.partitioningBy(e->e.getSalary()>50000));
+......................................................................................................................................................................
+
+11).reducing()
+
+📌 Custom aggregation.
+🏢 Use: Sum, product, concat.
+
+int total = nums.stream().collect(Collectors.reducing(0,(a,b)->a+b));
+.....................................................................................................................................................................
+
+11).mapping(fn, downstream)
+
+📌 Transform before collect.
+🏢 Use: Extract field values.
+
+List<Integer> lengths = names.stream().collect(Collectors.mapping(String::length, Collectors.toList()));
+.....................................................................................................................................................................
+
+12).collectingAndThen(collector, finisher)
+
+📌 Post-process after collect.
+🏢 Use: Create immutable list after collect.
+
+List<String> unmod = names.stream()
+    .collect(Collectors.collectingAndThen(Collectors.toList(), Collections::unmodifiableList));
+........................................................................................................................................................................
+
+13).teeing(c1,c2,merger) (Java 12)
+
+📌 Combine two collectors into one.
+🏢 Use: Get sum and average at once.
+
+record Stats(int sum,double avg){}
+
+Stats s = Stream.of(1,2,3,4,5)
+    .collect(Collectors.teeing(
+        Collectors.summingInt(i->i),
+        Collectors.averagingInt(i->i),
+        Stats::new
+    ));
+=========================================================================================================================================================================
+
+
+🔹 3. Stream Methods (java.util.stream.Stream)
+---------------------------------------
+1).INTERMEDIATE OPS:
+.....................
+.....................
+
+filter() → filter data.
+
+map() → transform.
+
+flatMap() → flatten nested.
+
+distinct() → remove dups.
+
+sorted() / sorted(comp) → sort.
+
+peek() → debug/log.
+
+limit() / skip() → paginate.
+
+takeWhile() / dropWhile() (Java 9) → cut streams early.
+===================================================================================================================================================================
+
+
+
+
+2).TERMINAL OPS:
+...................
+...................
+
+forEach() / forEachOrdered() → consume.
+
+toArray() → collect as array.
+
+reduce() → manual aggregation.
+
+collect() → use collectors.
+
+min() / max() → find extremes.
+
+count() → number of elements.
+
+anyMatch() / allMatch() / noneMatch() → matching.
+
+findFirst() / findAny() → retrieve element.
+
+Static Factory:
+
+Stream.of(...), Stream.empty(), Stream.ofNullable().
+
+Stream.generate() → infinite generated stream.
+
+Stream.iterate(seed,fn) / with predicate (Java 9).
+
+Stream.concat(s1,s2) → merge streams.
+
+builder() → build manually.
+
+parallel() / parallelStream() → parallel processing.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Stream.of(1,2,3)
+Creates a Stream<Integer> with elements [1,2,3].
+
+.toList()
+
+Added in Java 16.
+
+This is different from the older collect(Collectors.toList()).
+
+It collects all elements of the stream into a List.
+
+var nums = ...
+Uses local variable type inference (Java 10).
+Compiler infers that nums is of type List<Integer>.
+
+🔹 Difference Between .toList() and Collectors.toList()
+Feature	stream.toList() (Java 16+)	collect(Collectors.toList())
+Return type	List (actually an unmodifiable list)	List (usually ArrayList)
+Modifiable?	❌ No (UnsupportedOperationException if you try add/remove)	✅ Yes (modifiable list)
+Null handling	Fails if stream contains null (since unmodifiable list disallows nulls)	Allows null elements
+Performance	More optimized (JDK internals use List.of(...))	Slightly more overhead
+-----------------------------------------------------------------------------------------------------------------------------------------------
+🔹 When to Use?
+
+Use stream.toList() if you want a read-only result (immutable collection).
+Use collect(Collectors.toList()) if you need to modify the list later.
+⚡ Interview Tip: If they ask “What’s the difference between Stream.toList() and Collectors.toList()?” — 
+always emphasize mutability vs immutability and Java version (16+).
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Feature         | `Stream.toList()` (Java 16+)                                                                                                                                                                      | `Collectors.toList()` (Java 8+)                                                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Introduced      | ✅ Introduced in Java 16 as a built-in `Stream` terminal operation. Eliminates the need for boilerplate `.collect(Collectors.toList())` when you only want a simple list.                         | ✅ Introduced in **Java 8** as part of the `java.util.stream.Collectors` utility class. Available since the very first release of Streams.                                   |                         
+                             |                                                                                                                                                                                  
+| Return type     |Returns a `List` backed by `List.of(...)` → immutable, no structural modification allowed.                                                                                                         | Returns a mutable `List`, typically `ArrayList`. The spec does not guarantee `ArrayList`, but in practice it is.                                                             |       
+                                              |
+| Modifiable?     | ❌ No — `add()`, `remove()`, `clear()` will throw `UnsupportedOperationException`. <br> Example: <br> `java var list = Stream.of(1,2,3).toList(); list.add(4); // crash `                         | ✅ Yes — you can freely modify. <br> Example: <br> `java var list = Stream.of(1,2,3).collect(Collectors.toList()); list.add(4); // works                                     |    
+                          |
+| Null elements   | ❌ Not allowed — because internally it uses `List.of(...)` which forbids null. If the stream has `null`, it throws `NullPointerException`. <br> `java Stream.of(1, null, 2).toList(); // NPE `    | ✅ Allowed — `Collectors.toList()` allows null values since `ArrayList` supports null. <br> `java Stream.of(1, null, 2).collect(Collectors.toList()); // [1, null, 2] `      |
+
+| Performance     | ✅ More optimized — JDK internally knows the exact size of the stream and directly allocates the right sized list. It may reuse specialized immutable list implementations.                       | ⚠️ Slight overhead — goes through the `Collector` API which is more general-purpose, sometimes less efficient.                                                               |
+                                              |
+| Usage           |Cleaner and shorter: <br> `java var list = Stream.of("a","b").toList(); ` <br> Best when you want a read-only result.                                                                              | More verbose: <br> `java var list = Stream.of("a","b").collect(Collectors.toList()); ` <br> Best when you need to **modify** the list later.                                 |
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------------------------------
+| Feature       | `Stream.toList()` (Java 16+)                        | `Collectors.toList()` (Java 8+)       |
+| ------------- | --------------------------------------------------- | ------------------------------------- |
+| Introduced    | Java 16                                             | Java 8                                |
+|-------------------------------------------------------------------------------------------------------------|
+| Return type   | `List` (immutable)                                  | List (mutable, usually `ArrayList`)   |
+|-------------------------------------------------------------------------------------------------------------|
+| Modifiable?   | ❌ No (throws `UnsupportedOperationException`)      | ✅ Yes                                |
+|-------------------------------------------------------------------------------------------------------------|
+| Null elements | ❌ Not allowed                                      | ✅ Allowed                            |
+|-------------------------------------------------------------------------------------------------------------|
+| Performance   | More optimized (internally uses `List.of(...)`)     | Slight overhead                       |
+|-------------------------------------------------------------------------------------------------------------|
+| Usage         | stream.toList()                                     | stream.collect(Collectors.toList())   |
+---------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+====================================================================|
+Q1)where we use sort and sorted method in collections sorting case? |
+
+====>>>>
+--------------------------------------------------------------------|
+There’s no direct sorted() function in core Java, but you have:
+Collections.sort(List<T> list) → sorts a list in-place.
+Stream.sorted() → creates a new sorted stream without modifying the original collection.
+
+✅ Differences:
+Feature	Collections.sort()	Stream.sorted()
+Type	Utility method (in-place)	Stream intermediate operation (non-destructive)
+Return value	Modifies the given list	Returns a new sorted stream
+Use Case	When you want to rearrange a List	When you’re using Streams API and want sorted data for further operations
+📌 Example
+import java.util.*;
+
+public class SortVsSorted {
+    public static void main(String[] args) {
+        List<Integer> nums = Arrays.asList(3, 1, 4, 2);
+
+        // Using Collections.sort() -> modifies list
+        Collections.sort(nums);
+        System.out.println(nums);  // [1, 2, 3, 4]
+
+        // Using stream.sorted() -> new sorted stream
+        List<Integer> nums2 = Arrays.asList(3, 1, 4, 2);
+        List<Integer> sortedNums = nums2.stream()
+                                        .sorted()
+                                        .toList();
+        System.out.println(sortedNums);  // [1, 2, 3, 4]
+        System.out.println(nums2);       // [3, 1, 4, 2] (unchanged)
+    }
+}

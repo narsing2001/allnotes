@@ -1,0 +1,837 @@
+Got it 👍
+In Java 8, the Collectors utility class (in java.util.stream.Collectors) provides a rich set of static 
+factory methods to create common collectors that work with the Stream API.
+
+Here’s a categorized list of the main COLLECTOR METHODS introduced in Java 8:
+
+🔹 Reduction and Summarization
+-------------------------------
+
+toList() → Collects elements into a List.
+
+toSet() → Collects elements into a Set.
+
+toCollection(Supplier<C> collectionFactory) → Collects elements into a specific collection (e.g., LinkedList, TreeSet).
+-----------------------
+
+joining() → Concatenates CharSequence elements into a single String.
+
+joining(CharSequence delimiter) → Joins with a delimiter.
+
+joining(CharSequence delimiter, CharSequence prefix, CharSequence suffix) → Joins with delimiter, prefix, and suffix.
+-----------------------
+
+counting() → Counts the number of elements.
+
+summingInt(ToIntFunction<? super T> mapper) → Sums integer values.
+
+summingLong(ToLongFunction<? super T> mapper) → Sums long values.
+
+summingDouble(ToDoubleFunction<? super T> mapper) → Sums double values.
+------------------------
+
+averagingInt(ToIntFunction<? super T> mapper) → Averages integer values.
+
+averagingLong(ToLongFunction<? super T> mapper) → Averages long values.
+
+averagingDouble(ToDoubleFunction<? super T> mapper) → Averages double values.
+-----------------------
+
+maxBy(Comparator<? super T> comparator) → Finds max element by comparator.
+
+minBy(Comparator<? super T> comparator) → Finds min element by comparator.
+-------------------------
+
+reducing(BinaryOperator<T> op) → Reduces elements using binary operator.
+
+reducing(T identity, Function<? super T,? extends U> mapper, BinaryOperator<U> op) → Reduces elements with mapping.
+
+reducing(U identity, BinaryOperator<U> op) → Reduces with identity and operator.
+---------------------------
+
+summarizingInt(ToIntFunction<? super T> mapper) → Collects stats (count, sum, min, avg, max).
+
+summarizingLong(ToLongFunction<? super T> mapper)
+
+summarizingDouble(ToDoubleFunction<? super T> mapper)
+============================================================================================================================================
+
+
+
+🔹 GROUPING
+--------------
+
+groupingBy(Function<? super T,? extends K> classifier) → Groups elements by classifier function into a Map.
+
+groupingBy(Function<? super T,? extends K> classifier, Collector<? super T,A,D> downstream) → Groups with downstream collector.
+
+groupingBy(Function<? super T,? extends K> classifier, Supplier<M> mapFactory, Collector<? super T,A,D> downstream) → Groups with map factory + downstream collector.
+------------
+
+groupingByConcurrent(Function<? super T,? extends K> classifier) → Concurrent grouping.
+
+groupingByConcurrent(Function<? super T,? extends K> classifier, Collector<? super T,A,D> downstream)
+
+groupingByConcurrent(Function<? super T,? extends K> classifier, Supplier<M> mapFactory, Collector<? super T,A,D> downstream)
+=======================================================================================================================================
+
+
+
+🔹 PARTITIONING
+---------------
+
+partitioningBy(Predicate<? super T> predicate) → Partitions elements into two groups (true/false).
+
+partitioningBy(Predicate<? super T> predicate, Collector<? super T,A,D> downstream) → Partitioning with downstream collector.
+=======================================================================================================================================================
+
+
+
+
+🔹 MAPPING & TRANSFORMATIONS
+-----------------------------
+
+mapping(Function<? super T,? extends U> mapper, Collector<? super U,A,R> downstream) → Maps elements before collecting.
+
+flatMapping(Function<? super T,? extends Stream<? extends U>> mapper, Collector<? super U,A,R> downstream) → (Added in Java 9, ⚠️ not in Java 8).
+
+🔹 Other Utilities
+
+collectingAndThen(Collector<T,A,R> downstream, Function<R,RR> finisher) → Wraps a collector and applies a finishing function.
+----------------------------
+
+✅ Summary:
+In Java 8, the main Collectors methods are:
+
+Basic: toList, toSet, toCollection, joining, counting
+
+Math: summingInt/Long/Double, averagingInt/Long/Double, summarizingInt/Long/Double
+
+Min/Max: minBy, maxBy
+
+Reduce: reducing
+
+Grouping/Partitioning: groupingBy, groupingByConcurrent, partitioningBy
+
+Transformation: mapping, collectingAndThen
+
+👉 with example all collectors method-----------------------------------------------------
+
+Perfect 👍 You want a full explanation of each Collectors method with examples.
+ I’ll walk you through all the important ones from Java 8 with code snippets and outputs so you can quickly revise them for interviews 🚀
+---------------------------------------------------------------
+🔹 1. Collect to List / Set / Custom Collection
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class CollectToDemo {
+    public static void main(String[] args) {
+        List<String> names = Arrays.asList("John", "Mike", "Anna", "Mike");
+
+        // toList
+        List<String> list = names.stream().collect(Collectors.toList());
+        System.out.println("List: " + list);
+
+
+        // toSet (removes duplicates)
+        Set<String> set = names.stream().collect(Collectors.toSet());
+        System.out.println("Set: " + set);
+		
+
+        // toCollection (LinkedList)
+        LinkedList<String> linkedList = names.stream()
+            .collect(Collectors.toCollection(LinkedList::new));
+        System.out.println("LinkedList: " + linkedList);
+    }
+}
+
+
+✅ Output:
+
+List: [John, Mike, Anna, Mike]
+Set: [John, Anna, Mike]
+LinkedList: [John, Mike, Anna, Mike]
+.................................................................................................................................
+
+🔹 2. Joining Strings
+.....................
+List<String> names = Arrays.asList("Java", "Python", "C++");
+
+String joined = names.stream().collect(Collectors.joining(", "));
+System.out.println(joined);  // Java, Python, C++
+
+String fancyJoin = names.stream().collect(Collectors.joining(" | ", "[", "]"));
+System.out.println(fancyJoin);  // [Java | Python | C++]
+-----------------------------------------------------------------------------------------------------------------------------
+
+🔹 3. Counting
+................
+long count = names.stream().collect(Collectors.counting());
+System.out.println("Count: " + count);
+
+✅ Output:
+Count: 3
+----------------------------------------------------------------------------------------------------------------------------
+
+
+🔹 4. Summing / Averaging
+..........................
+List<Integer> numbers = Arrays.asList(10, 20, 30, 40);
+
+int sum = numbers.stream().collect(Collectors.summingInt(Integer::intValue));
+double avg = numbers.stream().collect(Collectors.averagingInt(Integer::intValue));
+
+System.out.println("Sum: " + sum);  // 100
+System.out.println("Average: " + avg);  // 25.0
+-------------------------------------------------------------------------------------------------------------------------
+
+
+🔹 5. Summarizing
+.....................
+IntSummaryStatistics stats = numbers.stream().collect(Collectors.summarizingInt(Integer::intValue));
+System.out.println(stats);
+
+✅ Output:
+IntSummaryStatistics{count=4, sum=100, min=10, average=25.000000, max=40}
+---------------------------------------------------------------------------------------------------------------------------
+
+🔹 6. Min / Max
+...................
+Optional<Integer> max = numbers.stream().collect(Collectors.maxBy(Integer::compare));
+System.out.println("Max: " + max.get());  // 40
+----------------------------------------------------------------------------------------------------------------------------
+
+🔹 7. Reducing
+.................
+int product = numbers.stream().collect(Collectors.reducing(1, (a, b) -> a * b));
+System.out.println("Product: " + product);  // 240000
+--------------------------------------------------------------------------------------------------------------------------
+
+🔹 8. Grouping By
+.................
+
+List<String> words = Arrays.asList("apple", "banana", "apricot", "cherry");
+
+Map<Character, List<String>> grouped = words.stream().collect(Collectors.groupingBy(w -> w.charAt(0)));
+System.out.println(grouped);
+
+✅ Output:{a=[apple, apricot], b=[banana], c=[cherry]}
+--------------------------------------------------------------------------------------------------------------------------
+
+🔹 9. Grouping with Downstream
+...............................
+Map<Character, Long> groupedCount = words.stream()
+    .collect(Collectors.groupingBy(w -> w.charAt(0), Collectors.counting()));
+
+System.out.println(groupedCount);  
+// {a=2, b=1, c=1}
+-------------------------------------------------------------------------------------------------------------------------
+
+🔹 10. Partitioning
+........................
+List<Integer> nums = Arrays.asList(5, 10, 15, 20);
+Map<Boolean, List<Integer>> partitioned = nums.stream().collect(Collectors.partitioningBy(n -> n % 2 == 0));
+System.out.println(partitioned);
+
+✅ Output:
+{false=[5, 15], true=[10, 20]}
+--------------------------------------------------------------------------------------------------------------------------------------
+
+🔹 11. Mapping (Transform inside Collector)
+.............................................
+List<String> upperCaseNames = names.stream()
+    .collect(Collectors.mapping(String::toUpperCase, Collectors.toList()));
+
+System.out.println(upperCaseNames);  
+// [JAVA, PYTHON, C++]
+--------------------------------------------------------------------------------------------------------------------------------------
+
+🔹 12. CollectingAndThen (Post-Processing)
+..........................................
+
+List<String> uniqueNames = names.stream()
+    .collect(Collectors.collectingAndThen(Collectors.toSet(), 
+                                          set -> new ArrayList<>(set)));
+
+System.out.println(uniqueNames);  
+// [Java, Python, C++] (removes duplicates)
+--------------------------------------------------------------------------------------------------------------------------------------
+
+✅ Summary in One Line Each:
+
+toList, toSet, toCollection → Collect into collections.
+
+joining → Concatenate into a string.
+
+counting → Count elements.
+
+summing / averaging / summarizing → Math operations.
+
+minBy, maxBy → Find min/max.
+
+reducing → Reduce to a single result.
+
+groupingBy → Group elements.
+
+partitioningBy → Partition into true/false.
+
+mapping → Transform while collecting.
+
+collectingAndThen → APPLY FINISHING FUNCTION.
+
+=====================================================================================================================================================================================
+
+Got it 👍 You want a single Java program that demonstrates all the important Java 8 Collectors methods in one place (short and clear).
+
+Here’s a compact program with inline examples 👇
+
+import java.util.*;
+import java.util.stream.*;
+import java.util.function.*;
+
+public class CollectorsDemo {
+    public static void main(String[] args) {
+        List<String> names = Arrays.asList("John", "Mike", "Anna", "Mike");
+        List<Integer> numbers = Arrays.asList(10, 20, 30, 40);
+
+        // 1. toList, toSet, toCollection
+        System.out.println("toList: " + names.stream().collect(Collectors.toList()));
+        System.out.println("toSet: " + names.stream().collect(Collectors.toSet()));
+        System.out.println("toCollection(LinkedList): " +
+            names.stream().collect(Collectors.toCollection(LinkedList::new)));
+			
+
+        // 2. joining
+        System.out.println("joining: " + names.stream().collect(Collectors.joining(", ")));
+		
+
+        // 3. counting
+        System.out.println("counting: " + names.stream().collect(Collectors.counting()));
+		
+
+        // 4. summing / averaging
+        System.out.println("summingInt: " +
+            numbers.stream().collect(Collectors.summingInt(Integer::intValue)));
+        System.out.println("averagingInt: " +
+            numbers.stream().collect(Collectors.averagingInt(Integer::intValue)));
+			
+
+        // 5. summarizing
+        System.out.println("summarizingInt: " +
+            numbers.stream().collect(Collectors.summarizingInt(Integer::intValue)));
+			
+
+        // 6. min / max
+        System.out.println("maxBy: " +
+            numbers.stream().collect(Collectors.maxBy(Integer::compare)).get());
+			
+
+        // 7. reducing
+        System.out.println("reducing (sum): " +
+            numbers.stream().collect(Collectors.reducing(0, (a, b) -> a + b)));
+			
+
+        // 8. groupingBy
+        List<String> words = Arrays.asList("apple", "banana", "apricot", "cherry");
+        System.out.println("groupingBy: " +
+            words.stream().collect(Collectors.groupingBy(w -> w.charAt(0))));
+			
+
+        // 9. partitioningBy
+        System.out.println("partitioningBy even: " +
+            numbers.stream().collect(Collectors.partitioningBy(n -> n % 2 == 0)));
+			
+
+        // 10. mapping
+        System.out.println("mapping to uppercase: " +
+            names.stream().collect(Collectors.mapping(String::toUpperCase, Collectors.toList())));
+			
+
+        // 11. collectingAndThen
+        System.out.println("collectingAndThen (unique list): " +
+            names.stream().collect(Collectors.collectingAndThen(Collectors.toSet(), ArrayList::new)));
+    }
+}
+
+✅ Sample Output
+toList: [John, Mike, Anna, Mike]
+toSet: [John, Anna, Mike]
+toCollection(LinkedList): [John, Mike, Anna, Mike]
+joining: John, Mike, Anna, Mike
+counting: 4
+summingInt: 100
+averagingInt: 25.0
+summarizingInt: IntSummaryStatistics{count=4, sum=100, min=10, average=25.000000, max=40}
+maxBy: 40
+reducing (sum): 100
+groupingBy: {a=[apple, apricot], b=[banana], c=[cherry]}
+partitioningBy even: {false=[10, 30], true=[20, 40]}
+mapping to uppercase: [JOHN, MIKE, ANNA, MIKE]
+collectingAndThen (unique list): [John, Anna, Mike]
+====================================================================================================================================================================================
+
+👉 This one compact program shows all important collectors.
+
+1).Reduction and Summarization:
+------------------------------
+
+toList() → Collects elements into a List.
+
+toSet() → Collects elements into a Set.
+
+toCollection(Supplier<C> collectionFactory) → Collects elements into a specific collection (e.g., LinkedList, TreeSet).
+use too method in programme
+.............................................................................................................................
+joining() → Concatenates CharSequence elements into a single String.
+
+joining(CharSequence delimiter) → Joins with a delimiter.
+
+joining(CharSequence delimiter, CharSequence prefix, CharSequence suffix) → Joins with delimiter, prefix, and suffix.
+................................................................................................................................
+
+counting() → Counts the number of elements.
+
+summingInt(ToIntFunction<? super T> mapper) → Sums integer values.
+
+summingLong(ToLongFunction<? super T> mapper) → Sums long values.
+
+summingDouble(ToDoubleFunction<? super T> mapper) → Sums double values.
+.....................................................................................................................................
+
+averagingInt(ToIntFunction<? super T> mapper) → Averages integer values.
+
+averagingLong(ToLongFunction<? super T> mapper) → Averages long values.
+
+averagingDouble(ToDoubleFunction<? super T> mapper) → Averages double values.
+....................................................................................................................................
+
+maxBy(Comparator<? super T> comparator) → Finds max element by comparator.
+
+minBy(Comparator<? super T> comparator) → Finds min element by comparator.
+...................................................................................................................................
+
+reducing(BinaryOperator<T> op) → Reduces elements using binary operator.
+
+reducing(T identity, Function<? super T,? extends U> mapper, BinaryOperator<U> op) → Reduces elements with mapping.
+
+reducing(U identity, BinaryOperator<U> op) → Reduces with identity and operator.
+...................................................................................................................................
+
+summarizingInt(ToIntFunction<? super T> mapper) → Collects stats (count, sum, min, avg, max).
+
+summarizingLong(ToLongFunction<? super T> mapper)
+
+summarizingDouble(ToDoubleFunction<? super T> mapper)
+..........................................................................................................................................
+
+
+1)🔹.Grouping:
+..............
+groupingBy(Function<? super T,? extends K> classifier) → Groups elements by classifier function into a Map.
+
+groupingBy(Function<? super T,? extends K> classifier, Collector<? super T,A,D> downstream) → Groups with downstream collector.
+
+groupingBy(Function<? super T,? extends K> classifier, Supplier<M> mapFactory, Collector<? super T,A,D> downstream) → Groups with map factory + downstream collector.
+
+groupingByConcurrent(Function<? super T,? extends K> classifier) → Concurrent grouping.
+
+groupingByConcurrent(Function<? super T,? extends K> classifier, Collector<? super T,A,D> downstream)
+
+groupingByConcurrent(Function<? super T,? extends K> classifier, Supplier<M> mapFactory, Collector<? super T,A,D> downstream)
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2)🔹 Partitioning
+.................
+
+partitioningBy(Predicate<? super T> predicate) → Partitions elements into two groups (true/false).
+
+partitioningBy(Predicate<? super T> predicate, Collector<? super T,A,D> downstream) → Partitioning with downstream collector.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+30🔹 Mapping & Transformations
+.............................
+
+mapping(Function<? super T,? extends U> mapper, Collector<? super U,A,R> downstream) → Maps elements before collecting.
+
+flatMapping(Function<? super T,? extends Stream<? extends U>> mapper, Collector<? super U,A,R> downstream) → (Added in Java 9, ⚠️ not in Java 8).
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+🔹 Other Utilities
+
+collectingAndThen(Collector<T,A,R> downstream, Function<R,RR> finisher) → Wraps a collector and applies a finishing function.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Here’s a compact but complete program that covers Reduction, Summarization, Grouping, Partitioning, Mapping, and Other Utilities in one file 🚀
+
+import java.util.*;
+import java.util.stream.*;
+import java.util.function.*;
+
+public class CollectorsFullDemo {
+    public static void main(String[] args) {
+        List<String> names = Arrays.asList("John", "Mike", "Anna", "Mike", "Bob");
+        List<Integer> numbers = Arrays.asList(10, 20, 30, 40, 50);
+
+        // 🔹 Reduction & Summarization
+        System.out.println("toList: " + names.stream().collect(Collectors.toList()));
+        System.out.println("toSet: " + names.stream().collect(Collectors.toSet()));
+        System.out.println("toCollection(TreeSet): " +names.stream().collect(Collectors.toCollection(TreeSet::new)));
+			
+
+        //joining
+        System.out.println("joining: " + names.stream().collect(Collectors.joining()));
+        System.out.println("joining with delimiter: " + names.stream().collect(Collectors.joining(", ")));
+        System.out.println("joining with prefix & suffix: " +names.stream().collect(Collectors.joining(" | ", "[", "]")));
+        System.out.println("counting: " + names.stream().collect(Collectors.counting()));
+		
+		
+        //summing
+        System.out.println("summingInt: " + numbers.stream().collect(Collectors.summingInt(Integer::intValue)));
+        System.out.println("summingLong: " + numbers.stream().collect(Collectors.summingLong(Integer::longValue)));
+        System.out.println("summingDouble: " + numbers.stream().collect(Collectors.summingDouble(Integer::doubleValue)));
+
+        //average
+        System.out.println("averagingInt: " + numbers.stream().collect(Collectors.averagingInt(Integer::intValue)));
+        System.out.println("averagingLong: " + numbers.stream().collect(Collectors.averagingLong(Integer::longValue)));
+        System.out.println("averagingDouble: " + numbers.stream().collect(Collectors.averagingDouble(Integer::doubleValue)));
+
+
+        //min/max
+        System.out.println("maxBy: " + numbers.stream().collect(Collectors.maxBy(Integer::compare)).get());
+        System.out.println("minBy: " + numbers.stream().collect(Collectors.minBy(Integer::compare)).get());
+
+        
+		//reducing
+        System.out.println("reducing(BinaryOperator): " + numbers.stream().collect(Collectors.reducing((a, b) -> a + b)).get());
+        System.out.println("reducing(identity, BinaryOperator): " + numbers.stream().collect(Collectors.reducing(0, (a, b) -> a + b)));
+        System.out.println("reducing(identity, mapper, BinaryOperator): " + names.stream().collect(Collectors.reducing(0, String::length, Integer::sum)));
+
+        
+		//summarizing
+        System.out.println("summarizingInt: " + numbers.stream().collect(Collectors.summarizingInt(Integer::intValue)));
+        System.out.println("summarizingLong: " + numbers.stream().collect(Collectors.summarizingLong(Integer::longValue)));
+        System.out.println("summarizingDouble: " + numbers.stream().collect(Collectors.summarizingDouble(Integer::doubleValue)));
+		
+
+
+        // 🔹 Grouping
+        List<String> words = Arrays.asList("apple", "banana", "apricot", "cherry", "avocado");
+        System.out.println("groupingBy first letter: " + words.stream().collect(Collectors.groupingBy(w -> w.charAt(0))));
+        System.out.println("groupingBy with counting: " + words.stream().collect(Collectors.groupingBy(w -> w.charAt(0), Collectors.counting())));
+        System.out.println("groupingBy with mapFactory: " + words.stream().collect(Collectors.groupingBy(w -> w.charAt(0), TreeMap::new, Collectors.toList())));
+        System.out.println("groupingByConcurrent: " + words.stream().collect(Collectors.groupingByConcurrent(w -> w.length())));
+		
+
+        // 🔹 Partitioning
+        System.out.println("partitioningBy even numbers: " +  numbers.stream().collect(Collectors.partitioningBy(n -> n % 2 == 0)));
+        System.out.println("partitioningBy with downstream: " + numbers.stream().collect(Collectors.partitioningBy(n -> n % 2 == 0, Collectors.counting())));
+			
+
+        // 🔹 Mapping & Transformations
+        System.out.println("mapping to uppercase: " + names.stream().collect(Collectors.mapping(String::toUpperCase, Collectors.toList())));
+
+        // 🔹 Other Utilities
+        System.out.println("collectingAndThen (immutable list): " + names.stream().collect(Collectors.collectingAndThen(Collectors.toList(), Collections::unmodifiableList)));
+    }
+}
+
+✅ Sample Output (shortened for clarity)
+toList: [John, Mike, Anna, Mike, Bob]
+toSet: [Anna, John, Bob, Mike]
+toCollection(TreeSet): [Anna, Bob, John, Mike]
+joining: JohnMikeAnnaMikeBob
+joining with delimiter: John, Mike, Anna, Mike, Bob
+joining with prefix & suffix: [John | Mike | Anna | Mike | Bob]
+counting: 5
+summingInt: 150
+summingLong: 150
+summingDouble: 150.0
+averagingInt: 30.0
+averagingLong: 30.0
+averagingDouble: 30.0
+maxBy: 50
+minBy: 10
+reducing(BinaryOperator): 150
+reducing(identity, BinaryOperator): 150
+reducing(identity, mapper, BinaryOperator): 17
+summarizingInt: IntSummaryStatistics{count=5, sum=150, min=10, average=30.000000, max=50}
+groupingBy first letter: {a=[apple, apricot, avocado], b=[banana], c=[cherry]}
+groupingBy with counting: {a=3, b=1, c=1}
+groupingBy with mapFactory: {a=[apple, apricot, avocado], b=[banana], c=[cherry]}
+groupingByConcurrent: {5=[apple], 6=[banana, cherry], 7=[apricot, avocado]}
+partitioningBy even numbers: {false=[10, 30, 50], true=[20, 40]}
+partitioningBy with downstream: {false=3, true=2}
+mapping to uppercase: [JOHN, MIKE, ANNA, MIKE, BOB]
+collectingAndThen (immutable list): [John, Mike, Anna, Mike, Bob]
+===================================================================================================================================================================================================
+
+31).🔹flatMapping (Java 9+)
+
+👉 What it does:
+flatMapping is like mapping, but it handles cases where your mapper returns a Stream of values instead of a single value. 
+It flattens all those streams into one before collecting.
+
+That means: mapping → one-to-one transformation (A → B)
+
+flatMapping → one-to-many transformation (A → Stream<B>)
+
+✅ Example with flatMapping
+
+Suppose you have a list of sentences, and you want to collect all words into a single Set.
+
+import java.util.*;
+import java.util.stream.*;
+import static java.util.stream.Collectors.*;
+
+public class FlatMappingDemo {
+    public static void main(String[] args) {
+        List<String> sentences = Arrays.asList(
+            "Java is great",
+            "Collectors are powerful",
+            "Stream API rocks"
+        );
+
+        // Using flatMapping (Java 9+)
+        Set<String> words = sentences.stream()
+            .collect(flatMapping(
+                sentence -> Arrays.stream(sentence.split(" ")),
+                toSet()
+            ));
+
+        System.out.println(words);
+    }
+}
+
+✅ Output
+[Java, is, great, Collectors, are, powerful, Stream, API, rocks]
+
+🔹 Why not in Java 8?
+
+In Java 8, flatMapping did not exist.
+But you can achieve the same thing using .flatMap() before collecting:
+
+Set<String> wordsJava8 = sentences.stream()
+    .flatMap(sentence -> Arrays.stream(sentence.split(" ")))
+    .collect(Collectors.toSet());
+
+
+✅ Output is the same.
+
+⚡ Quick Summary
+
+Java 8 → No flatMapping. Use .flatMap() directly on the stream.
+
+Java 9+ → Collectors.flatMapping(mapper, downstream) is available for more readable code, especially inside groupingBy or partitioningBy.
+
+------------------------------------------------------------------------------
+👉 Example with groupingBy + flatMapping (Java 9+):
+
+Map<Integer, Set<String>> grouped = sentences.stream()
+    .collect(groupingBy(String::length,
+             flatMapping(s -> Arrays.stream(s.split(" ")), toSet())));
+
+==================================================================================================================================================================================================
+
+1).flatMap (Stream method, Java 8):
+.....................................
+Belongs to the Stream API (Stream<T>).
+Used to transform each element into a Stream, and then flatten all those sub-streams into a single stream.
+It’s an intermediate operation on a stream.
+
+Syntax:
+<R> Stream<R> flatMap(Function<? super T, ? extends Stream<? extends R>> mapper)
+
+
+✅ Example (Java 8)
+Extract all words from a list of sentences:
+
+List<String> sentences = Arrays.asList("Java is great", "Stream API rocks");
+
+List<String> words = sentences.stream()
+    .flatMap(s -> Arrays.stream(s.split(" ")))   // flatten words
+    .collect(Collectors.toList());
+...................
+System.out.println(words);
+// [Java, is, great, Stream, API, rocks]
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2).flatMapping (Collector, Java 9+)
+...................................
+Belongs to the Collectors utility class (java.util.stream.Collectors).
+Used inside collectors like groupingBy or partitioningBy.
+Allows you to apply a flat-mapping function inside a collector pipeline without calling .flatMap() before collecting.
+
+Syntax:
+
+static <T, U, A, R>
+Collector<T, ?, R> flatMapping(Function<? super T, ? extends Stream<? extends U>> mapper,
+                               Collector<? super U, A, R> downstream)
+
+✅ Example (Java 9+)
+Group sentences by length, but collect all words (flattened) in each group:
+
+List<String> sentences = Arrays.asList("Java is great", "Stream API rocks");
+
+Map<Integer, Set<String>> result = sentences.stream()
+    .collect(Collectors.groupingBy(String::length,Collectors.flatMapping(s -> Arrays.stream(s.split(" ")), Collectors.toSet())));
+
+System.out.println(result);
+// {13=[Java, is, great], 14=[Stream, API, rocks]}
+
+
+🔑 Key Differences Between flatMap vs flatMapping:
+--------------------------------------------------
+............................................................................................................................................
+Feature	             |   flatMap (Java 8)	                                |     flatMapping (Java 9+)                                    |
+-------------------------------------------------------------------------------------------------------------------------------------------
+Belongs To	         |   Stream (in termediate operation)	                |     Collectors (used in collect())                           |
+-------------------------------------------------------------------------------------------------------------------------------------------
+Input	             |   A Stream where each element produces a Stream	    |     A Collector where each element produces a Stream         |
+-------------------------------------------------------------------------------------------------------------------------------------------
+Usage	             |   Before collect() or other terminal ops	            |     Inside collect() (with groupingBy, partitioningBy, etc.) |
+-------------------------------------------------------------------------------------------------------------------------------------------
+Return	             |   A new flattened Stream	                            |     A Collector for downstream                               |
+--------------------------------------------------------------------------------------------------------------------------------------------
+Available Since	Java 8	Java 9
+
+✅ In simple words:
+====================
+1).Use flatMap when you want to flatten streams before collecting.
+2).Use flatMapping when you want to flatten while collecting, especially with groupingBy or partitioningBy.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+🔹 Core Collectors Questions
+
+What is the purpose of the Collectors class in Java 8?
+
+Answer: Utility class in java.util.stream that provides factory methods for creating Collector instances used in Stream API terminal operation collect().
+
+What is the difference between toList(), toSet(), and toCollection() collectors?
+
+Answer: toList() → returns a List (not guaranteed modifiable),
+toSet() → returns a Set (removes duplicates),
+toCollection(Supplier) → allows custom collection type (LinkedList, TreeSet, etc.).
+
+How does joining() differ from joining(delimiter, prefix, suffix)?
+
+Answer: joining() → concatenates strings,
+joining(delimiter) → joins with delimiter,
+joining(delimiter, prefix, suffix) → joins with delimiter and adds prefix/suffix.
+
+Explain counting(), summingInt(), averagingInt(), and summarizingInt().
+
+Answer:
+
+counting() → count elements.
+
+summingInt() → sum values.
+
+averagingInt() → average values.
+
+summarizingInt() → returns IntSummaryStatistics (count, sum, min, max, avg).
+
+Difference between minBy(), maxBy(), and reducing().
+
+Answer:
+
+minBy() and maxBy() → directly return min/max using comparator.
+
+reducing() → more general, allows reduction with binary operator, identity, and mapping function.
+
+🔹 Grouping & Partitioning
+
+Difference between groupingBy() and partitioningBy().
+
+Answer:
+
+groupingBy(Function) → groups into Map<K, List<T>>.
+
+partitioningBy(Predicate) → splits into two groups (true / false).
+
+What is the difference between groupingBy() and groupingByConcurrent()?
+
+Answer: groupingByConcurrent() is optimized for concurrent streams and returns a ConcurrentMap.
+
+Can you give an example of groupingBy() with a downstream collector?
+
+Example: Count words by starting letter:
+
+words.stream().collect(Collectors.groupingBy(w -> w.charAt(0), Collectors.counting()));
+
+🔹 Mapping & Transformations
+
+What is the purpose of mapping() in Collectors?
+
+Answer: It transforms elements before collecting. Example: collect names in uppercase.
+
+What is the difference between flatMap() and mapping()?
+
+Answer:
+
+flatMap() → stream operation (flattens nested streams).
+
+mapping() → collector operation (transforms elements inside collect).
+
+🔹 flatMap vs flatMapping
+
+What is the difference between flatMap (Java 8) and flatMapping (Java 9+)?
+
+Answer:
+
+flatMap → method on Stream (intermediate operation).
+
+flatMapping → Collector method (used inside groupingBy, partitioningBy).
+
+Can you replace flatMapping in Java 8?
+
+Answer: Yes, by applying .flatMap() before collect().
+
+When would you prefer flatMapping over flatMap?
+
+Answer: When using nested collectors (like groupingBy), because it integrates flattening into the collector itself.
+
+🔹 Other Utilities
+
+What does collectingAndThen() do? Give an example.
+
+Answer: Applies a finishing transformation after collection.
+Example:
+
+List<String> unmodifiable = names.stream()
+    .collect(Collectors.collectingAndThen(Collectors.toList(), Collections::unmodifiableList));
+
+
+What happens if you try to modify a list collected using Collectors.toList()?
+
+Answer: In Java 8, it usually returns a mutable ArrayList, but specification does not guarantee mutability.
+
+🔹 Conceptual / Advanced
+
+Explain the difference between a Collector and a Stream intermediate operation.
+
+Answer:
+
+Collector → used with collect() terminal operation.
+
+Stream operation (map, flatMap, filter) → transform/operate on stream before collection.
+
+Why was flatMapping introduced in Java 9 when flatMap already existed?
+
+Answer: To support downstream collectors in grouping/partitioning pipelines without breaking the flow.
+
+How does reducing() differ from reduce() on Stream?
+
+Answer:
+
+Stream.reduce() → works directly on stream.
+
+Collectors.reducing() → designed for use inside collect() (especially with grouping).
+
+What is the difference between sequential and concurrent collectors?
+
+Answer: Concurrent collectors (groupingByConcurrent, toConcurrentMap) are optimized for parallel streams and thread-safe.
+
+Can you create a custom Collector? What are the 4 methods required?
+
+Answer: Yes, using Collector.of(supplier, accumulator, combiner, finisher, characteristics).
+=======================================================================================================================================================================

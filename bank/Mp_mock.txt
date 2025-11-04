@@ -1,0 +1,1017 @@
+=================================================================================================================================================================================
+| Q.No| Question                                     | Answer (Concise)                                                                                                         |
+| ----| ---------------------------------------------| ------------------------------------------------------------------------------------------------------------------------ |
+| 1   | What is Java?                                | Object-oriented, platform-independent, secure, portable, robust, and high-performance language.                          |
+| 2   | Features of Java?                            | OOP, WORA (Write Once Run Anywhere), Multithreaded, Robust, Secure, Portable.                                            |
+| 3   | JVM, JRE, JDK?                               | JVM → runs bytecode. JRE → JVM + libraries. JDK → JRE + dev tools (compiler, debugger).                                  |
+| 4   | Platform-independent?                        | Source → bytecode → JVM executes on any OS.                                                                              |
+| 5   | Bytecode?                                    | Intermediate .class code executed by JVM.                                                                                |
+| 6   | Why Java is secure?                          | No pointers, bytecode verifier, Security Manager, sandbox.                                                               |
+| 7   | ClassLoader?                                 | Loads class bytecode into JVM memory.                                                                                    |
+| 8   | JDK 8 vs 11 vs 17?                           | JDK 8 → LTS, Streams, Lambdas. JDK 11 → var in lambdas, new HTTP API. JDK 17 → sealed classes, pattern matching.         |
+| 9   | Primitive vs Object?                         |Primitive = raw values (int, char). Objects = reference types.                                                           |
+| 10  | JVM Memory areas?                            | Method Area, Heap, Stack, PC Register, Native Method Stack.                                                              |
+| 11  | JIT Compiler?                                | Converts bytecode → machine code for speed.                                                                              |
+| 12  | Java vs C++?                                 | Java → automatic GC, no pointers, single inheritance (via classes). C++ → manual memory, pointers, multiple inheritance. |
+| 13  | OOP principles?                              | Encapsulation, Abstraction, Inheritance, Polymorphism.                                                                   |
+| 14  | Encapsulation?                               | Wrapping data + methods into a class.                                                                                    |
+| 15  | Abstraction?                                 | Hiding implementation, exposing behavior.                                                                                |
+| 16  | Inheritance?                                 | Child acquires parent’s properties.                                                                                      |
+| 17  | Polymorphism?                                | Overloading (compile-time), Overriding (runtime).                                                                        |
+| 18  | Overloading vs Overriding?                   | Overloading → same method name, diff params. Overriding → same method signature in subclass.                             |
+| 19  | Constructor?                                 | Special method to initialize objects.                                                                                    |
+| 20  | Types of Constructor?                        | Default, Parameterized, Copy.                                                                                            |
+| 21  | `this` keyword?                              | Refers to current object.                                                                                                |
+| 22  | `super` keyword?                             | Refers to parent’s members.                                                                                              |
+| 23  | `static` keyword?                            | Belongs to class, not instance.                                                                                          |
+| 24  | `final` keyword?                             | Variable → constant, Method → not overridable, Class → not extendable.                                                   |
+| 25  | Access Modifiers?                            | private, default, protected, public.                                                                                     |
+| 26  | `==` vs `.equals()`?                         | `==` → reference compare. `.equals()` → content compare.                                                                 |
+| 27  | String pool?                                 | Special memory area for unique string literals.                                                                          |
+| 28  | Wrapper Classes?                             | Object representation of primitives (Integer, Double, etc.).                                                             |
+| 29  | Mutable vs Immutable?                        | Mutable → can change (StringBuffer). Immutable → cannot change (String).                                                 |
+| 30  | String vs StringBuffer?                      | String → immutable. StringBuffer → mutable.                                                                              |
+| 31  | Methods in Object Class?                     | toString(), hashCode(), equals(), clone(), wait(), notify(), finalize().                                                 |
+| 32  | Default import?                              | `java.lang.*` auto-imported.                                                                                             |
+| 33  | Why Wrapper Classes?                         | Needed for collections, OOP, utility methods.                                                                            |
+| 34  | Need to import java.lang?                    | No, it’s auto-imported.                                                                                                  |
+| 35  | Can I import same package twice?             | Yes, compiler ignores duplicates. JVM loads once.                                                                        |
+| 36  | Does package import sub-packages?            | No, `com.a.*` ≠ `com.a.b.*`.                                                                                             |
+| 37  | What is Java package?                        | Namespace for classes (e.g., java.util). Used for modularity and reuse.                                                  |
+| 38  | Are imports checked at compile time?         | Yes, invalid imports → compile error.                                                                                    |
+| 39  | Transient variable?                          | Skipped during serialization.                                                                                            |
+| 40  | Purpose of finalization?                     | Cleanup before GC (rarely used).                                                                                         |
+| 41  | final vs finally vs finalize()?              | final = keyword, finally = block, finalize() = method before GC.                                                         |
+| 42  | Field vs Local variable?                     | Field = in class, default value. Local = in method, must be initialized.                                                 |
+| 43  | Static vs Non-static variable?               | Static → one per class. Non-static → one per object.                                                                     |
+| 44  | Default value of object reference?           | `null`.                                                                                                                  |
+| 45  | Can top-level class be private/protected?    | No, only public or default.                                                                                              |
+| 46  | Parameter passing in Java?                   | Always pass-by-value.                                                                                                    |
+| 47  | Primitive parameter passing?                 | Pass-by-value (copy).                                                                                                    |
+| 48  | Objects parameter passing?                   | Reference is copied (pass-by-value of reference).                                                                        |
+| 49  | Is Java pure OOP?                            | No (primitives not objects).                                                                                             |
+| 50  | Is `default` a keyword?                      | Yes (switch & interface default methods).                                                                                |
+| 51  | Default value of local variable?             | None (must initialize).                                                                                                  |
+| 52  | Static variable?                             | Belongs to class, shared by objects.                                                                                     |
+| 53  | `this` in Java?                              | Refers to current object.                                                                                                |
+| 54  | Final variable?                              | Value cannot change.                                                                                                     |
+| 55  | Transient keyword?                           | Prevents serialization of field.                                                                                         |
+| 56  | Order of execution of non-static methods?    | Depends on object call sequence (via `this`).                                                                            |
+| 57  | Where non-static methods stored?             | Method Area, executed via object reference.                                                                              |
+| 58  | Who places `this` in non-static calls?       | Compiler automatically inserts.                                                                                          |
+| 59  | Who fills `this`?                            | JVM passes current object ref.                                                                                           |
+| 60  | Constructor vs Method?                       | Constructor → no return type, initializes object. Method → has return type, performs tasks.                              |
+| 61  | Constructor invocation vs method invocation? | Compiler detects via return type.                                                                                        |
+| 62  | Private constructor?                         | Yes, for Singleton/Factory patterns.                                                                                     |
+| 63  | Constructor mandatory?                       | No, default constructor provided if none.                                                                                |
+| 64  | Why overload constructor?                    | Flexibility in initialization.                                                                                           |
+| 65  | What happens when object created?            | Memory allocation, default init, constructor call.                                                                       |
+| 66  | Can object be method parameter?              | Yes.                                                                                                                     |
+| 67  | Private main()?                              | Compiles but JVM won’t run.                                                                                              |
+| 68  | No static in main()?                         | Compile ok, runtime error (JVM can’t call).                                                                              |
+| 69  | Order of modifiers in main()?                | `static public` is valid.                                                                                                |
+| 70  | No String\[] in main()?                      | JVM won’t recognize entry point.                                                                                         |
+| 71  | Multiple main methods?                       | Yes, but JVM calls only `main(String[])`.                                                                                |
+| 72  | Garbage Collection?                          | Auto memory cleanup of unused objects.                                                                                   |
+| 73  | Native method?                               | Java method implemented in C/C++ (JNI).                                                                                  |
+| 74  | Protected scope?                             | Visible in same package + subclasses.                                                                                    |
+| 75  | Methods in Object class?                     | toString(), hashCode(), equals(), clone(), wait(), notify(), finalize().                                                 |
+| 76  | final method impact?                         | Cannot be overridden.                                                                                                    |
+| 77  | Abstract class without abstract method?      | Yes, possible.                                                                                                           |
+| 78  | Program without main()?                      | Not in modern Java (JDK 7+ requires main).                                                                               |
+| 79  | Purpose of toString()?                       | Human-readable string representation of object.                                                                          |
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+
+
+=======================================================================================================================================================================                                                                       |
+| Q.No | Question                                                            | Answer (Short & Crisp)                                                                 |
+| ---- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| 73   | Order of execution of non-static methods?                           | When invoked → runs in call sequence after object creation.                            |
+| 74   | Where are non-static methods stored/executed?                       | Stored in **Method Area (class metadata)**, executed via object in **Stack + Heap**.   |
+| 75   | Who places `this` in non-static calls?                              | Compiler automatically inserts `this`.                                                 |
+| 76   | Who fills `this` with current object?                               | JVM at runtime.                                                                        |
+| 77   | Can we overload main()?                                             | ✅ Yes, but JVM runs only `main(String[] args)`.                                       |
+| 78   | Difference between `==` and `equals()`?                             | `==` → reference compare, `equals()` → content compare (overridable).                  |
+| 79   | hashCode() purpose?                                                 | Returns integer hash for object, used in hashing collections.                          |
+| 80   | Immutable class?                                                    | State cannot change after creation (e.g., String).                                     |
+| 81   | How to create immutable class?                                      | Make fields `final`, private constructor, no setters, return copies.                   |
+| 82   | Order of execution of static blocks?                                | Executes once when class loads (before main()).                                        |
+| 83   | Order of execution of instance blocks?                              | Executes **before constructor** when object created.                                   |
+| 84   | Overriding rules?                                                   | Same method signature, subclass access ≥ parent, can’t reduce checked exceptions.      |
+| 85   | Overloading rules?                                                  | Same method name, different params, return type may differ.                            |
+| 86   | Static method overriding?                                           | ❌ No, it’s method hiding.                                                             |
+| 87   | How compiler & JVM differentiate constructor vs method (same name)? | Constructor has **no return type**, method has return type.                            |
+| 88   | How compiler & JVM differentiate constructor vs method invocation?  | Constructor → `new ClassName()`, Method → `obj.name()`.                                |
+| 89   | Private constructor use?                                            | Singleton, Factory, Utility class.                                                     |
+| 90   | Is constructor mandatory?                                           | ❌ No, default constructor is provided.                                                |
+| 91   | Why overload constructor?                                           | To initialize object differently.                                                      |
+| 92   | JVM steps when object created?                                      | Class load → Memory alloc → Default init → Explicit init → Constructor → Ref returned. |
+| 93   | Can we pass object as method argument?                              | ✅ Yes, Java is pass-by-value (object ref copied).                                     |
+| 94   | Can we return object from method?                                   | ✅ Yes, e.g., factory methods.                                                         |
+| 95   | main() private?                                                     | ❌ JVM can’t access, runtime error.                                                    |
+| 96   | main() without static?                                              | ❌ JVM can’t call → error.                                                             |
+| 97   | `static public void` vs `public static void`?                       | ✅ Both valid (order doesn’t matter).                                                  |
+| 98   | main() without String\[] args?                                      | ❌ JVM signature mismatch.                                                             |
+| 99   | Multiple main() in same class?                                      | ✅ Overloading allowed, JVM runs `main(String[] args)`.                                |
+| 100  | Need to import `java.lang`?                                         | ❌ No, imported by default.                                                            |
+| 101  | Import same package/class twice?                                    | ✅ Yes, but JVM loads only once.                                                       |
+| 102  | Purpose of GC?                                                      | Frees memory of unreachable objects → avoids leaks.                                    |
+| 103  | Native method?                                                      | Declared in Java, implemented in C/C++ (via JNI).                                      |
+| 104  | Scope of protected?                                                 | Same class, same package, subclasses (even diff package).                              |
+| 105  | Methods in Object class?                                            | toString(), equals(), hashCode(), clone(), wait(), notify(), finalize(), etc.          |
+| 106  | Impact of final method?                                             | Cannot be overridden in subclass.                                                      |
+| 107  | Abstract class with no abstract methods?                            | ✅ Possible, useful for base classes.                                                  |
+| 108  | Program without main()?                                             | ❌ From Java 7+, main() required.                                                      |
+| 109  | Purpose of toString()?                                              | Gives object’s string representation (default = class\@hash).                          |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+============================================================================================================================================================================================================================================                      |
+| Q.No| Question                                                       | Answer (Short & Crisp)                                                                                                                                            |
+| --- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 110 | Processes performed by JVM (Loading, Linking, Initialization)? | **Loading**: ClassLoader loads `.class` file into memory. **Linking**: Verifies, prepares, resolves references. **Init**: Executes static blocks, assigns values. |
+| 111 | How to read a line of input at a time?                         | Using `BufferedReader br = new BufferedReader(new InputStreamReader(System.in)); String line = br.readLine();`                                                    |
+| 112 | Difference between JDK, JRE, JVM?                              | **JDK**: Development kit (compiler, debugger, JRE). **JRE**: Runtime environment (libraries + JVM). **JVM**: Executes bytecode.                                   |
+| 113 | Types of memory areas allocated by JVM?                        | Method Area, Heap, Stack, PC Register, Native Method Stack.                                                                                                       |
+| 114 | What is JIT Compiler?                                          | Just-In-Time Compiler → Improves performance by compiling bytecode into native machine code at runtime.                                                           |
+| 115 | What is a Platform?                                            | Environment in which programs run (hardware + OS + JVM for Java).                                                                                                 |
+| 116 | Main difference: Java platform vs others?                      | Java Platform = software-based (JVM), others = hardware/OS-based.                                                                                                 |
+| 117 | Why Java is "Write once, Run anywhere"?                        | Because of **bytecode + JVM** abstraction.                                                                                                                        |
+| 118 | Empty `.java` filename valid?                                  | ❌ No. File must match class name if public. Empty filename invalid.                                                                                               |
+| 119 | Will `String[] args` be empty or null if no args passed?       | It will be an **empty array (`args.length=0`)**, not `null`.                                                                                                      |
+| 120 | What if `static void` instead of `public static void`?         | JVM won’t find main method → Runtime error (`main not found`).                                                                                                    |
+| 121 | Default value of local variables?                              | ❌ None → Must be explicitly initialized before use, else compile-time error.                                                                                      |
+| 122 | Difference: Object-Oriented vs Object-Based?                   | **OOP**: Supports all OOP features (Java, C++). **Object-based**: Supports objects but not all features (JavaScript).                                             |
+| 123 | Initial value of object reference (instance variable)?         | `null`                                                                                                                                                            |
+| 124 | How to increase heap memory?                                   | Use JVM options → `java -Xms512m -Xmx1024m ClassName`                                                                                                             |
+| 125 | Name three JVMs.                                               | HotSpot JVM, OpenJ9 JVM, GraalVM                                                                                                                                  |
+| 126 | Concrete method & class?                                       | **Concrete Method**: Fully implemented method. **Concrete Class**: Non-abstract class that can be instantiated.                                                   |
+| 127 | Modifiers allowed for concrete class?                          | `public`, `default`, `final`, `abstract` (but abstract ⇒ not concrete).                                                                                           |
+| 128 | Members allowed for concrete class?                            | Variables, methods (static/non-static), constructors, blocks.                                                                                                     |
+| 129 | Inheritance with concrete class?                               | Concrete classes can extend other classes and be extended.                                                                                                        |
+| 130 | How JVM loads superclass when subclass loaded?                 | JVM automatically loads superclass before subclass.                                                                                                               |
+| 131 | How JVM creates subclass object memory (non-static variables)? | Allocates memory for subclass + inherited fields → initializes via constructors.                                                                                  |
+| 132 | When to place `super()` explicitly?                            | When you want to call a **specific constructor of parent class**. Otherwise compiler inserts default `super()`.                                                   |
+| 133 | Why can’t we print `super` keyword like `this`?                | `super` is not a reference variable, it’s a keyword → used only to access parent members.                                                                         |
+| 134 | How many reference variables in non-static method?             | Only one → `this`                                                                                                                                                 |
+| 135 | Data type of `this` and `super`?                               | `this` → Current class type. `super` → No datatype, it’s a keyword.                                                                                               |
+| 136 | How many times superclass loaded in JVM?                       | Only once per classloader.                                                                                                                                        |
+| 137 | When must a method be overridden?                              | When parent defines abstract method OR polymorphism required.                                                                                                     |
+| 138 | When should we overload methods?                               | When same functionality with different input parameters is needed.                                                                                                |
+| 139 | Advantage of overloading?                                      | Improves code readability, reusability, flexibility.                                                                                                              |
+| 140 | When is method considered overloaded?                          | Same method name, different parameter list (number/type/order).                                                                                                   |
+| 141 | When should method be final?                                   | When you want to prevent overriding.                                                                                                                              |
+| 142 | Difference: private vs final method?                           | **private**: Not visible outside class. **final**: Visible but cannot be overridden.                                                                              |
+| 143 | When should class be final?                                    | When you don’t want it to be inherited (e.g., `String`).                                                                                                          |
+| 144 | Why abstract class cannot be instantiated?                     | Because it may have incomplete methods (abstract).                                                                                                                |
+| 145 | Who provides implementation for abstract method?               | The **first concrete subclass** of the abstract class.                                                                                                            |
+| 146 | Members in abstract class?                                     | Variables, concrete methods, abstract methods, static methods, constructors, blocks.                                                                              |
+| 147 | How to execute static & non-static members of abstract class?  | Static → via class name. Non-static → by creating subclass object.                                                                                                |
+| 148 | Definition & need of interface?                                | Collection of abstract methods (from Java 8+ also default & static). Provides multiple inheritance & loose coupling.                                              |
+| 150 | Why interface if abstract class exists?                        | Interface allows **multiple inheritance** and full abstraction, abstract class cannot.                                                                            |
+| 151 | Marker interface (no methods) – how objects get ability?       | JVM gives special behavior based on tagging (e.g., `Serializable`).                                                                                               |
+| 152 | Why JVM provides ability in marker interface?                  | Marker interface acts as metadata signal → JVM/frameworks apply special behavior.                                                                                 |
+| 153 | Difference between Abstract class & Interface?                 | **Abstract class**: Can have variables, constructors, concrete methods. **Interface**: No constructors, only constants + abstract methods (till Java 7).          |
+| 154 | Can abstract method be static?                                 | ❌ No. Static methods belong to class, abstract methods need object implementation.                                                                               |
+| 155 |	Can we declare abstract method as final?	                   |❌ No. Abstract = must be overridden; Final = cannot be overridden → conflict.                                                                                     |
+| 156 |Can we declare abstract method as final (again)?	               |❌ No. Same reason → abstract and final are contradictory, hence not allowed by compiler.                                                                          |    |
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
+157) DEFINITION OF INNER CLASS:
+-----
+An inner class is a class defined within another class in Java. It is associated with its outer class and can access its members, including private ones.
+........................................................................................................................................................................................
+------
+158) Need of an inner class:
+-----
+To logically group classes that are only used in one place.
+To increase encapsulation.
+To access members of the outer class conveniently.
+Useful in GUI event handling, multithreading, and more.
+.....................................................................................................................................................................................................
+
+-----
+159) Types of inner classes and explanation:
+-----
+Type	                                                                                         Descriptio
+1. Non-static (Member)                Inner Class	                                             Defined inside a class, outside any method. Can access all members of the outer class.
+2. Static Nested Class	              Declared static.                                           Can only access static members of the outer class.
+3. Local Inner Class	              Defined inside a method.                                   Scope is within that method.
+4. Anonymous Inner Class	          Class without a name,                                      defined and instantiated in a single expression. Often used with interfaces or abstract classes.
+......................................................................................................................................................................................
+--------
+160) Difference between general class and anonymous inner class:
+-------
+General Class                    	                                Anonymous Inner Class
+----------------------------------------------------------------------------------------------------
+Has a name.	                                                        Has no name.
+Can be reused.	                                                    Defined and used in a single instance.
+Can have constructors.	                                            Cannot define a constructor.
+Used when multiple instances or reusability needed.	                Best for one-time use, like event handling.
+..................................................................................................................................................................................................
+
+-------
+161) Difference between normal Inner class and static Inner class:
+-----
+Normal Inner Class	                                                                        Static Inner Class
+.............................................................................|...................................................................
+Has access to all members (including non-static) of outer class.	         |               Can access only static members of outer class.
+Requires an instance of the outer class to be instantiated.	                 |              Does not require an instance of the outer class.
+Cannot contain static members.	                                             |             Can contain static members.
+............................................................................................................................................................................................
+
+4 - OOPs
+1) Is Object and Instance same?
+.....
+They are often used interchangeably, but technically:
+Instance refers to the memory allocation of a class.
+Object refers to the actual entity created from the class using new.
+-------------------------------------------------------------------
+2) Why OOPs?
+==>
+Promotes modularity, reusability, and scalability.
+Helps manage complex software.
+Encourages real-world modeling.
+Provides features like inheritance, polymorphism, encapsulation, and abstraction.
+
+3) Definition of OOPs principles:
+==>
+The four main principles of OOPs are:
+Encapsulation – Binding data and methods together.
+Inheritance – Acquiring properties from another class.
+Polymorphism – Same interface, different behaviors.
+Abstraction – Hiding internal details and showing only functionality.
+
+4) What are building blocks of OOPs language?
+==>
+Class
+Object
+Methods
+Attributes (variables)
+Inheritance
+Polymorphism
+Encapsulation
+Abstraction
+
+5 & 6) Explain / Definition of class, object, instance and their relationship:
+==>
+Term	                                 Definition	                                                Relationship
+Class	                                 A blueprint/template for creating objects.	                Class defines structure and behavior.
+Object	                                 A real-world entity created from a class.	                Object is an instance of a class.
+Instance	                             The actual memory allocated for the object.	            Every object is an instance of a class.
+
+7) Why static and non-static variables?
+-----------
+Static Variable	                            Non-static Variable            |
+...........................................................................|
+Belongs to the class.	                    Belongs to the instance/object.|
+Shared among all objects.	                Separate copy for each object. |
+Used for constants, counters, etc.	        Used for instance-specific data|
+----------------------------------------------------------------------------
+
+8) Definition of Encapsulation:
+-----
+Encapsulation is the process of wrapping data and code into a single unit (class) and restricting access using access modifiers.
+
+9) How can we develop Encapsulation in Java?
+-----
+Use private variables.
+Provide public getter and setter methods.
+
+Example:
+
+public class Student {
+    private int age;
+    public int getAge() {
+        return age;
+    }
+    public void setAge(int age) {
+        this.age = age;
+    }
+}
+
+10) Definition of Inheritance:
+...........
+Inheritance is a mechanism where one class acquires the properties (fields) and behaviors (methods) of another class.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+11) What happens if we develop inheritance?
+=>
+Code reuse increases.
+Enables polymorphism.
+Supports hierarchical classification.
+Risk of tight coupling if not designed carefully.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+12) Why Java does not support multiple inheritance?
+=>
+To avoid ambiguity caused by the Diamond Problem (conflict when two parent classes have the same method). Java solves this by:
+Allowing multiple inheritance through interfaces, not classes.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+13) Definition of Polymorphism:
+=>
+Polymorphism allows an object to take many forms. It enables a single interface to represent different underlying forms (data types).
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+14) Types of Polymorphism:
+=>
+Type	                                Description	                  Example
+Compile-time (Static)	                Method overloading	          sum(int, int) and sum(float, float)
+Run-time (Dynamic)	                    Method overriding	          Subclass overriding a superclass method
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+15) Steps to create real world objects in programming (Tabular Format):
+=>
+Step	                             Description	Example
+1	Identify real-world entity	     e.g., Car
+2	Define class	                 class Car { }
+3	Add attributes	                 String color; int speed;
+4	Add behaviors	                 void drive() {}
+5	Create object	                 Car myCar = new Car();
+6	Use object	                     myCar.drive();
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+5 - Exceptions in Java:
+======================
+1) Definition and Need of Exception:
+==>
+Definition: An exception is an unwanted or unexpected event/abnormal condition that disrupts the normal flow of a program.
+Need: To gracefully handle runtime errors and prevent program crashes.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+2) Difference between Normal Execution and Execution with Exception:
+==>
+Normal Execution	                          Execution with Exception
+All statements execute sequentially.	      Execution halts at the point of error.
+Program completes normally.	                  Program may terminate abruptly without handling.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+3) Need of Exception Handling:
+==>
+To maintain normal application flow during runtime errors.
+Prevent abrupt program termination.
+Display meaningful error messages to the user.
+Log and handle system failures or faults gracefully.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+4) Difference between java.lang.Error and java.lang.Exception:
+==>
+Feature        	               Exception	                                Error
+--------------------------------------------------------------------------------------------------------------------------
+Package	                     java.lang.Exception	                    java.lang.Error
+Recoverable?	             Yes	                                    No
+Examples	                 IOException, SQLException	                OutOfMemoryError, StackOverflowError
+Should be caught?	         Yes	                                    No (usually not handled by programs)
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+5) Exception Handling using try/catch block:
+try {
+    int result = 10 / 0;
+} catch (ArithmeticException e) {
+    System.out.println("Cannot divide by zero!");
+}
+Code that might cause exception goes inside try.
+catch block handles the specific exception.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+6) Multiple catch and rules:
+==>
+You can have multiple catch blocks for different exceptions.
+Order matters: Catch more specific exceptions before general ones.
+
+try {
+    // some code
+} catch (ArithmeticException e) {
+    // specific
+} catch (Exception e) {
+    // general - should come last
+}
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+7) Use of finally block:
+==>
+finally block always executes (whether an exception is thrown or not).
+Used to close resources like files, DB connections, etc.
+try {
+    // code
+} catch (Exception e) {
+    // handle
+} finally {
+    System.out.println("This will always execute.");
+}
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+8) Inner try blocks and its execution control flow:
+==>
+A try block can be nested inside another try.
+If an inner try throws an exception, it’s handled by the nearest matching catch.
+
+try {
+    try {
+        // inner try
+    } catch (Exception e) {
+        // inner catch
+    }
+} catch (Exception e) {
+    // outer catch (if inner doesn't handle)
+}
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+9) Types of Exceptions:
+=>
+Type	                                        Description                                         	Examples
+Checked Exceptions	                      Handled during compile time.	                        IOException, SQLException
+Unchecked Exceptions	                  Occur during runtime.	                                NullPointerException, ArithmeticException
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+10) Creating Custom Exception:
+==>
+class MyException extends Exception {
+    public MyException(String message) {
+        super(message);
+    }
+}
+Usage:
+throw new MyException("Custom error occurred");
+
+11) Explain Throwable Class Hierarchy:
+==>
+Object
+ └── Throwable
+      ├── Error (unchecked, JVM-related)
+      └── Exception
+           ├── Checked Exceptions
+           └── RuntimeException (Unchecked)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+12) Exception vs Error:
+==>
+Feature	                             Exception	                             Error
+------------------------------------------------------------------------------------------------------------------------------------------
+Type	                             Application-level issues	            System-level issues
+Recovery	                         Possible	                            Not usually recoverable
+Handling	                         Should be caught	                    Not generally caught
+Examples	                         FileNotFoundException	                OutOfMemoryError
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+13) How can we handle Exceptions in Java?
+==>
+Using try-catch
+Using throws keyword
+Using throw statement
+Using finally block
+Creating custom exceptions for specific conditions
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+=====================
+6 - ARRAYS IN JAVA
+====================
+1) Array Definition:
+==>
+An array is a collection of elements of the same data type stored in a contiguous memory location and accessed by an index.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+2) Need of an Array:
+==>
+Store multiple values of the same type.
+Reduce the need for multiple variables.
+Efficient data storage and access.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+3) Data Type of Array:
+==>
+Arrays can store:
+Primitive data types: int[], double[], etc.
+Reference types: String[], Student[], etc.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+4) Array Limitations:
+==>
+Fixed size (must define length during creation).
+Can store only homogeneous data.
+No built-in methods like in collections (ArrayList, etc.).
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+5) Finding Length of an Array:
+==>
+Use .length property (no parentheses):
+...........
+int[] arr = new int[5];
+System.out.println(arr.length); // Output: 5
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+6) Storing and Retrieving Array Elements:
+==>
+int[] arr = new int[3];
+arr[0] = 10;  // storing
+int val = arr[0]; // retrieving
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+7) Difference in Storing Primitive and Reference Type of Data in Arrays:
+==>
+Primitive Type Array	                     Reference Type Array
+------------------------------------------------------------------------------------|
+Stores actual values.	                     Stores memory addresses of objects.    |
+int[] nums = {1, 2};	                     String[] names = {"A", "B"};           |
+------------------------------------------------------------------------------------|
+
+8) Passing Array as Method Argument and Return Type:
+==>
+void printArray(int[] arr) {  // argument
+    for (int i : arr) System.out.println(i);
+}
+
+int[] getArray() {            // return type
+    return new int[]{1, 2, 3};
+}
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+9) Types of Array Based on Dimension:
+==>
+Type	                                    Description	                              Example
+One-dimensional	                           Linear array	                              int[] arr = new int[5];
+Two-dimensional	                           Matrix form	                              int[][] matrix = new int[3][3];
+Multi-dimensional	                       Arrays of arrays	                          int[][][] arr3D = new int[2][3][4];
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+=========================
+7 - Strings in Java:
+==========================
+1) What is String in Java? Is String a data type?
+==>
+String is a class in java.lang package.
+It is not a primitive data type, but Java treats it like a data type due to its heavy use.
+Used to store sequences of characters.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2) Can we call class as data type?
+==>
+Yes, in Java:
+A class can act as a user-defined data type.
+For example, String, Integer, and even your custom Student class are data types.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+3) What is object reference?
+==>
+An object reference is a variable that points to an object in memory.
+String s = "Java"; // s is a reference to the String object "Java"
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+4) What is String Constant Pool (String Literal Pool)?
+==>
+A special memory area in Java that stores string literals to optimize memory.
+When you create a string like "Hello", it's stored in the pool. If another string has the same value, it reuses the existing object.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+5) Difference between:
+==>
+String s = "World"; // uses string pool
+String s = new String("World"); // creates a new object in heap memory
+
+String s = "World";	                          String s = new String("World");
+---------------------------------------------------------------------------------------
+Stored in String pool.	                      Stored in heap, separate from pool.
+Reuses existing literal if present.	          Always creates a new object.
+More memory efficient.	                      Less efficient.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+6) How to concat two different Strings?
+==>
+String s1 = "Hello";
+String s2 = "World";
+String result = s1 + s2; // or s1.concat(s2)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+7) What do you mean by immutability?
+==>
+Once a String object is created, it cannot be changed.
+Any operation like concat, replace returns a new object.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+8) Difference between String and StringBuffer:
+==>
+Feature	                      String	                          StringBuffer
+---------------------------------------------------------------------------------------------------------------------------------------------
+Immutable?	                  Yes	                              No
+Thread-safe?	              N/A	                              Yes
+Performance	             Slower for frequent modifications	      Better for mutable operations
+Use case	             When data doesn't change	              When data changes often (multi-threaded)
+--------------------------------------------------------------------------------------------------------------------------------------------
+9) Are there other immutable classes in Java?
+==>
+Yes:
+Wrapper classes: Integer, Float, Boolean, etc.
+String
+java.time.LocalDate, LocalTime, etc. from Java 8 onwards
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+10) What is StringTokenizer class?
+==>
+A class in java.util used to break a string into tokens.
+StringTokenizer st = new StringTokenizer("Java is fun");
+while (st.hasMoreTokens()) {
+    System.out.println(st.nextToken());
+}
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+11) Any alternative to StringTokenizer?
+Yes:
+Use String.split() method:
+String[] parts = "Java is fun".split(" ");
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+12) Difference between StringBuffer and StringBuilder:
+==>
+Feature	                  StringBuffer	     StringBuilder
+------------------------------------------------------------------
+Thread-safe?	            Yes	              No
+Performance	                Slower	          Faster
+Introduced in	            Java 1.0	      Java 1.5
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+13) How to convert Object to String?
+==>
+Using toString() method:
+String str = obj.toString();
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+14) How to convert Integer to String?
+int num = 123;
+String str = String.valueOf(num);
+// or
+String str2 = Integer.toString(num);
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+15) Output of the given program:
+public class Test {
+    public static void main(String []args) {
+        String s = "Hello";
+        String s1 = new String("Hello");
+        System.out.println("s=s1 " + (s == s1));           // false
+        System.out.println("s.equals(s1) " + s.equals(s1)); // true
+    }
+}
+
+== compares reference → false
+.equals() compares content → true
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+16) Is String thread-safe or not?
+==>
+Yes, because String is immutable, so multiple threads can safely use it without synchronization.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+17) Difference between compareTo() and equals() method:
+==>
+Method	                   Description	                                                 Return Type
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+equals()	               Checks if two strings are equal (case-sensitive).	         boolean
+compareTo()                Lexicographically compares two strings.	                    int (0 if equal, positive or negative based on comparison)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+18) What is String Pool in Java?
+==>
+It's a memory space in heap to store unique string literals.
+Ensures memory optimization and reuse.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+19) Is String thread-safe in Java?
+==>
+Yes, because it's immutable.
+But StringBuilder is not thread-safe (use StringBuffer if needed).
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+20) Difference between String and StringBuffer in Java?
+==>
+Feature	                       String            	       StringBuffer
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Mutable?	                   No	                        Yes
+Thread-safe?	               Not applicable	            Yes
+Performance	                   Less for modifications	    Better for frequent changes
+Usage	                       Read-only strings	        Multi-threaded mutable strings
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+21) How can we create an immutable class in Java?
+==>
+Steps:
+Declare class final.
+Make fields private and final.
+No setters.
+Initialize all via constructor.
+Return deep copies for mutable objects.
+
+Example:
+public final class Person {
+    private final String name;
+
+    public Person(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+22) Explain toString() method:
+==>
+Returns a string representation of the object.
+Default from Object class → className@hashcode.
+Can be overridden for meaningful output.
+@Override
+public String toString() {
+    return "Person{name=" + name + "}";
+}
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+24) Advantage of the toString() method:
+==>
+Gives readable object output for debugging/logging.
+Helps in printing object state directly using System.out.println(object).
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+===================================
+🔹 8. Collection Framework::
+==================================
+1)What are the Collection API?
+==>
+Java Collection API provides interfaces and classes to store and manipulate a group of objects (collections), such as List, Set, Map.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+2)What is an Iterator?
+==>
+An Iterator is an interface used to traverse a collection (like List, Set) sequentially.
+How do you traverse through a collection using its Iterator?
+
+Iterator<String> it = list.iterator();
+while(it.hasNext()) {
+    System.out.println(it.next());
+}
+...................
+How do you remove elements during Iteration?
+Using iterator.remove() method after next():
+
+if(it.next().equals("value")) {
+    it.remove();
+}
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+3)What is the ListIterator?
+==>
+ListIterator extends Iterator and allows bidirectional traversal of lists and element modification during iteration.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+4)What is List Interface?
+==>
+An ordered collection (sequence) that allows duplicate elements, e.g., ArrayList, LinkedList.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+5).What are the main implementations of List interface?
+==>
+ArrayList
+LinkedList
+Vector
+Stack
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+6).Advantages of ArrayList over Arrays?
+==>
+Dynamic resizing
+Built-in methods (add, remove, contains, etc.)
+Type-safe with Generics
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+7).Difference between ArrayList and Vector?
+==>
+ArrayList	                     Vector
+-----------------------------------------------------
+Not synchronized	             Synchronized
+Faster	                         Slower
+Grows by 50%	                Grows by 100% (doubling)
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+8)How to obtain Array from an ArrayList?
+==>
+String[] array = list.toArray(new String[0]);
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+===============================
+🔹 9. Generics
+===============================
+1).What is Generics in Java? Advantages?
+==>
+Enables type-safe code with compile-time checks and eliminates need for typecasting.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2).How Generics Work? What is type erasure?
+==>
+Type information is erased at runtime.
+Example: List<String> becomes List<Object> after compilation.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+3)What is bounded and unbounded wildcards?
+==>
+Bounded: <? extends Number> or <? super Integer>
+Unbounded: <?> (any type)
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+4).Difference between List<? extends T> and List<? super T>?
+==>
+<? extends T>: Read-only (cannot add elements)
+<? super T>: Write-safe for T and its subclasses
+Generic method accepting and returning generic type?
+public <T> T getElement(T element) {
+    return element;
+}
+Parameterized class using Generics?
+class Box<T> {
+    T value;
+    void set(T value) { this.value = value; }
+    T get() { return value; }
+}
+Can we pass List<String> to method accepting List<Object>?
+No, because generics are not covariant. Use List<?> instead.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+10). Multithreading & JVM Architecture
+==>
+What is multithreading?
+Concurrent execution of two or more threads for maximum CPU utilization.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+11).What is thread?
+==>
+A lightweight subprocess, the smallest unit of processing.
+
+Difference: Preemptive scheduling vs Time slicing?
+Preemptive: Higher-priority thread preempts lower-priority.
+Time slicing: CPU time divided equally among threads.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+12).What does join() method do?
+==>Waits for a thread to die before proceeding.
+Difference: 
+wait() vs sleep()?
+wait()::releases lock, used for thread communication.
+sleep():: just pauses thread, doesn’t release lock.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+13)Can a thread be started twice?
+==>
+No, it throws IllegalThreadStateException.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+14).What are daemon threads?
+==>
+Background threads that die when main thread ends.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+15)Can we make user thread daemon after starting?
+==>
+No, must be set before starting the thread.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+16).What is shutdown hook?
+==>
+A thread that runs before JVM shuts down to clean up resources.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+17)When should we interrupt a thread?
+==>
+When you want to stop a long-running thread gracefully.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+18)What is synchronization?
+==>
+Prevents thread interference and memory consistency errors.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+19)Purpose of synchronized block?
+==>
+Synchronizes a block of code on a specific object instead of the whole method.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+20).Can Java object be locked for exclusive thread use?
+==>
+Yes, using synchronized(obj) ensures only one thread accesses it.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+21).What is static synchronization?
+==>
+Synchronizing static methods or blocks on the class object.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+22)Difference: notify() vs notifyAll()?
+==>
+notify(): Wakes one waiting thread
+notifyAll(): Wakes all waiting threads
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+23).What is deadlock?
+==>
+A situation where threads are blocked forever, each waiting for the other’s lock.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+=======================================
+11. OBJECT TYPES & GARBAGE COLLECTION:
+======================================
+
+24).Purpose of GC in Java?
+==>
+Automatically frees memory by removing unreachable objects.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+25)Does GC guarantee no memory issues?
+==>
+No, memory leaks can still occur due to lingering references.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+26).How to force garbage collection?
+==>
+System.gc() (suggests GC, not guaranteed)
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+27).Shallow copy?
+==>
+Copies object reference, not the actual nested objects.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+28)Minimize GC need?
+==>
+Avoid unnecessary object creation
+Use object pools
+Reuse existing objects
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+29)Can finalize() be called on reachable object?
+==>
+No, only on unreachable ones before GC.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+30)Can unreachable object become reachable again?
+==>
+Yes, during finalization if this reference is stored.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+31)What is Garbage Collection?
+==>
+JVM process that removes unreferenced objects to free memory.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+32)What is go() method?
+==>
+Likely a typo or irrelevant to GC—possibly meant gc() (garbage collection).
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+33)Purpose of finalize()?
+==>
+Allows cleanup before object is reclaimed by GC (now deprecated).
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+34)Can unreferenced objects be referenced again?
+==>
+Yes, via finalize() resurrection trick (not recommended).
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+35)What kind of thread is GC thread?
+==>
+Daemon thread managed by JVM.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+36).Difference: final, finally, finalize?
+==>
+final: Constant or non-overridable
+finally: Cleanup block in try-catch
+finalize(): Called before GC (deprecated)
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+37)Purpose of Runtime class?
+==>
+Interact with JVM runtime, memory, process control.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+38)Runtime.getRuntime().exec() method?
+==>
+Executes a system command:
+Runtime.getRuntime().exec("notepad.exe");
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+====================
+🔹 12. Networking:
+=====================
+
+🔹 1) The API doesn’t have any constructor for InetAddress — How do I create an InetAddress instance?
+===>
+InetAddress is an abstract class, and you can't instantiate it directly with a constructor. Instead, use factory methods:
+InetAddress address = InetAddress.getByName("www.example.com");
+
+Or to get the local host:
+InetAddress localAddress = InetAddress.getLocalHost();
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+🔹 2) Is it possible to get the local host IP?
+==>
+Yes, using the InetAddress.getLocalHost() method:
+InetAddress localIP = InetAddress.getLocalHost();
+System.out.println("Local IP Address: " + localIP.getHostAddress());
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+🔹 3) What is the Factory Method?
+==>
+The Factory Method Pattern is a creational design pattern where object creation logic is encapsulated in a method, rather than using constructors directly.
+In Java Networking, methods like InetAddress.getByName() are factory methods because they return instances of a class without exposing the instantiation logic.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+🔹 4) What is the difference between TCP and UDP?
+==>
+Feature	TCP             (Transmission Control Protocol)	                UDP (User Datagram Protocol)
+Connection	             Connection-oriented	                        Connectionless
+Reliability	Reliable    (guarantees delivery)	                        Unreliable (no guarantee)
+Order	                 Maintains order	                            No ordering
+Speed	                 Slower (due to overhead)	                    Faster
+Use Cases	             File transfers, emails, web browsing	        Streaming, DNS, gaming
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+🔹 5) What is a Proxy Server?
+==>
+A proxy server is an intermediate server that sits between the client and the target server.
+Functions:
+Hides client IP (anonymity)
+Caches data to reduce load
+Filters or blocks content
+Logs internet usage
+Improves security
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+🔹 6) What are the Seven Layers of the OSI Model?
+==>
+Physical – Hardware transmission (cables, switches)
+Data Link – MAC addressing, switches
+Network – IP addressing, routing
+Transport – TCP/UDP, end-to-end delivery
+Session – Session management
+Presentation – Data translation, encryption
+Application – User-facing protocols (HTTP, FTP)
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+🔹 7) What does the Transport Layer do?
+==>
+The Transport Layer (Layer 4 in OSI):
+Ensures reliable or unreliable delivery of data (TCP/UDP)
+Manages error correction, flow control, and data segmentation
+Establishes end-to-end communication between devices
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+🔹 8) What is DHCP?
+==>
+DHCP (Dynamic Host Configuration Protocol) is used to automatically assign IP addresses and other network configuration settings (like DNS, default gateway) to devices in a network.
+It eliminates the need for manual configuration.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+🔹 9) What is SMTP?
+==>
+SMTP (Simple Mail Transfer Protocol) is the standard protocol for sending emails across networks. 
+It works over TCP (usually port 25) and is used to send messages to mail servers, not to retrieve them.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------

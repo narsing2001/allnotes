@@ -1,0 +1,196 @@
+Programme-1
+------------
+#include<stdio.h>
+void main()
+{
+int a=10;
+float f=10.5;
+double d=10.3647;
+char c='A';
+printf("value of the a=%d\n",a);
+printf("value of the f=%f\n",f);
+printf("value of the d=%lf\n",d);
+printf("value of the c=%c\n",c);		
+}
+output:---------------------------------------------------
+enter the value of int a
+10
+enter the value of float f
+10.3
+enter the value of double d
+20.487
+enter the value of char ch
+--------------------------------------------
+value of a=10
+value of f=10.300000
+value of d=20.487000
+value of ch=N
+=======================================================================================================================
+programme-2
+--------------------------
+#include<stdio.h>
+int main()
+{
+	int a;
+	float f;
+	double d;
+	char ch;
+	printf("enter the value of int a\n"); 
+	scanf("%d",&a);
+	
+    printf("enter the value of float f\n"); 
+	scanf("%f",&f);
+	
+	printf("enter the value of double d\n");
+	scanf("%lf",&d);
+	
+	printf("enter the value of char ch\n");
+	scanf("%c",&ch);
+	ch = getch();
+	printf("--------------------------------------------\n");
+	
+	printf("value of a=%d\n",a);
+	printf("value of f=%f\n",f);
+	printf("value of d=%lf\n",d);
+	printf("value of ch=%c\n",ch);
+
+	return 0;
+}
+/*
+output----------------------------------
+enenter the value of int a
+10
+enter the value of float f
+10.3
+enter the value of double d
+20.487
+enter the value of char ch
+--------------------------------------------
+value of a=10
+value of f=10.300000
+value of d=20.487000
+value of ch=N
+*/
+==========================================================================================================================
+Programme-3
+--------------
+#include<stdio.h>
+int main()
+{
+	int a,b,add,diff,multi,remain;
+	float divi;
+	
+	printf("enter the value of  int a\n");
+	scanf("%d",&a);
+	
+	printf("enter the value of int b\n");
+	scanf("%d",&b);
+	
+	printf("value of a=%d\n",a);
+	printf("value of b=%d\n",b);
+	printf("--------------------------------------------\n");
+	add=a+b;
+	printf("addition of a and b=%d\n",add);
+	
+	diff=a-b;
+	printf("diff of a and b =%d\n",diff);
+	
+	multi=a*b;
+	printf("multiply of a and b=%d\n",multi);
+	
+		
+	divi=(float)a/b;
+	printf("division of a and b=%f\n",divi);
+	
+	remain=(a%b);
+	printf("remainder of a/b =%d\n",remain);
+	
+	return 0;
+	
+}
+
+/*output::
+enter the value of  int a
+20
+enter the value of int b
+3
+value of a=20
+value of b=3
+--------------------------------------------
+addition of a and b=23
+diff of a and b =17
+multiply of a and b=60
+division of a and b=6.666667
+remainder of a/b =2
+*/
+======================================================================================================
+Programme-4
+-----------------
+#include<stdio.h>
+int main()
+{
+	int a,b;
+	int num1,num2,num3,num4,num5,num6,num7,num8,num9;
+	printf("enter the value of the a\n");
+	scanf("%d",&a);
+	
+	printf("enter the value of b\n");
+	scanf("%d",&b);
+	
+	printf(" value of a=%d\n value of b=%d\n",a,b);
+	
+	printf("programme for the relational operation-------------------------------------\n");
+	
+	num1=(a>b);
+	printf("a is greater than b=%d\n",num1);
+	
+	num2=(a<b);
+	printf("a is less than b=%d\n",num2);
+	
+	num3=(a>=b);
+	printf("a is greater than or equal to b=%d\n",num3);
+	
+	num4=(a<=b);
+	printf("a is less than or equal to b=%d\n",num4);
+	
+	num5=(a==b);
+	printf("a is exactly equal to b=%d\n",num5);
+	
+	num6=(a!=b);
+	printf("a is not equal to b=%d\n",num6);
+	
+	printf("programme for Bitwise operator-----------------------------------------------------\n");
+	
+	num7=(a&b);
+	printf("a is bitwise AND with b=%d\n",num7);
+	
+	num8=(a|b);
+	printf("a is biwise OR with b=%d\n",num8);
+	
+	num9=(a^b);
+	printf("a is XOR with b=%d\n",num9);
+	
+	return 0;
+		
+}
+
+/*
+snoutput-------------------------------------------------------------
+ enter the value of the a
+60
+enter the value of b
+13
+ value of a=60
+ value of b=13
+programme for the relational operation-------------------------------------
+a is greater than b=1
+a is less than b=0
+a is greater than or equal to b=1
+a is less than or equal to b=0
+a is exactly equal to b=0
+a is not equal to b=1
+programme for Bitwise operator-----------------------------------------------------
+a is bitwise AND with b=12
+a is biwise OR with b=61
+a is XOR with b=49
+*/
