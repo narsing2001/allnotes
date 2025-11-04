@@ -1,0 +1,462 @@
+//Pattern Match1 row-wise
+
+package MatchPatt;
+import java.util.*;
+
+public class Pattu1 {
+
+	public static void main(String[] args) {
+		
+			Scanner sc =new Scanner(System.in);
+			System.out.println("Enter no of row you want to see in pattern:");
+			int row=sc.nextInt();
+			System.out.println("...Pattern is....");
+			for(int i=1; i <=row; i++) {
+				for(int j=1; j<=i; j++) {
+					System.out.print( i+" ");  // i is imp responsible for this pattern
+					}
+				System.out.println(" ");
+				
+			}
+			sc.close();
+			
+	  }
+	 
+	
+}
+	
+output: 
+ Enter no of row you want to see in pattern:
+8
+...Pattern is....
+1  
+2 2  
+3 3 3  
+4 4 4 4  
+5 5 5 5 5  
+6 6 6 6 6 6  
+7 7 7 7 7 7 7  
+8 8 8 8 8 8 8 8  
+..............................................................................................................
+//pattern match2 col-wise
+package MatchPatt;
+import java.util.*;
+
+public class Pattu1 {
+
+	public static void main(String[] args) {
+		
+			Scanner sc =new Scanner(System.in);
+			System.out.println("Enter no of row you want to see in pattern:");
+			int row=sc.nextInt();
+			System.out.println("...Pattern is....");
+			for(int i=1; i <=row; i++) {
+				for(int j=1; j<=i; j++) {
+					System.out.print( j+" ");   // j is imp responsible for this pattern
+					}
+				System.out.println(" ");
+				
+			}
+			sc.close();
+			 }
+	 }
+output: 
+	 Enter no of row you want to see in pattern:
+8
+...Pattern is....
+1  
+1 2  
+1 2 3  
+1 2 3 4  
+1 2 3 4 5  
+1 2 3 4 5 6  
+1 2 3 4 5 6 7  
+1 2 3 4 5 6 7 8  
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+// patt match 3
+
+package MatchPatt;
+import java.util.*;
+
+public class Pattu1 {
+
+	public static void main(String[] args) {
+		
+			Scanner sc =new Scanner(System.in);
+			System.out.println("Enter no of row you want to see in pattern:");
+			int row=sc.nextInt();
+			System.out.println("...Pattern is....");
+			for(int i=1; i <=row; i++) {
+				for(int j=1; j<=i; j++) {
+					System.out.print( j+" ");
+					}
+				System.out.println(" ");
+				
+			}
+			                      // for lower-half
+			for(int i=row-1;i>=1;i--)
+			{
+			for(int j=1;j<=i;j++)
+			{
+			System.out.print(j+" ");
+	        }
+	 System.out.println();
+			}
+			sc.close();
+	}
+	
+}
+output:Enter no of row you want to see in pattern:
+6
+...Pattern is....
+1  
+1 2  
+1 2 3  
+1 2 3 4  
+1 2 3 4 5  
+1 2 3 4 5 6  
+1 2 3 4 5 
+1 2 3 4 
+1 2 3 
+1 2 
+1 
+---------------------------------------------------------------------------------------------------------------------------------------------------- 
+// pattern match 4
+package MatchPatt;
+import java.util.*;
+
+public class Pattu1 {
+
+	public static void main(String[] args) {
+		
+			Scanner sc =new Scanner(System.in);
+			System.out.println("Enter no of row you want to see in pattern:");
+			int row=sc.nextInt();
+			System.out.println("...Pattern is....");
+			for(int i=row; i >=1; i--)              // condtion is imp responsible for that pattern making situation
+			{
+				for(int j=1;j<=i;j++) 
+				{
+					System.out.print( j+" ");
+				}
+				System.out.println(" ");
+				}
+			sc.close();
+	    	}
+		}
+	output:Enter no of row you want to see in pattern:
+   6
+...Pattern is....
+1 2 3 4 5 6  
+1 2 3 4 5  
+1 2 3 4  
+1 2 3  
+1 2  
+1  
+----------------------------------------------------------------------------------------------------------------------------------------------------
+//pattmatch 5
+patt matchpackage MatchPatt;
+import java.util.*;
+
+public class Pattu1 {
+
+	public static void main(String[] args) {
+		
+			Scanner sc =new Scanner(System.in);
+			System.out.println("Enter no of row you want to see in pattern:");
+			int row=sc.nextInt();
+			System.out.println("...Pattern is....");
+			for(int i=1; i <=row; i++) 
+			{
+				for(int j=row;j>=i;j--)           // condtion is imp responsible for that pattern making situation
+				{
+					System.out.print( j+" ");
+				}
+				System.out.println(" ");
+				}
+			sc.close();
+	    	}
+		}
+	output:Enter no of row you want to see in pattern:
+     5
+...Pattern is....
+5 4 3 2 1  
+5 4 3 2  
+5 4 3  
+5 4  
+5  
+------------------------------------------------------------------------------------------------------------------------------------------------
+//pattern match 6
+package MatchPatt;
+import java.util.*;
+
+public class Pattu1 {
+
+	public static void main(String[] args) {
+		
+			Scanner sc =new Scanner(System.in);
+			System.out.println("Enter no of row you want to see in pattern:");
+			int row=sc.nextInt();
+			System.out.println("...Pattern is....");
+			for(int i=row; i >=1; i--)              // condtion is imp responsible for that pattern making situation
+			{
+				for(int j=row;j>=i;j--)           // condtion is imp responsible for that pattern making situation
+				{
+					System.out.print( j+" ");
+				}
+				System.out.println(" ");
+				}
+			sc.close();
+	    	}
+		}
+	output:Enter no of row you want to see in pattern:
+8
+...Pattern is....
+8  
+8 7  
+8 7 6  
+8 7 6 5  
+8 7 6 5 4  
+8 7 6 5 4 3  
+8 7 6 5 4 3 2  
+8 7 6 5 4 3 2 1  
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// patterm match 7
+package MatchPatt;
+import java.util.*;
+
+public class Pattu1 {
+
+	public static void main(String[] args) {
+		
+			Scanner sc =new Scanner(System.in);
+			System.out.println("Enter no of row you want to see in pattern:");
+			int row=sc.nextInt();
+			System.out.println("...Pattern is....");
+			for(int i=row; i >=1; i--)              // condtion is imp responsible for that pattern making situation
+			{
+				for(int j=i;j>=1;j--)           // condtion is imp responsible for that pattern making situation
+				{
+					System.out.print( j+" ");
+				}
+				System.out.println(" ");
+				}
+			sc.close();
+	    	}
+		}
+	output:Enter no of row you want to see in pattern:
+5
+...Pattern is....
+5 4 3 2 1  
+4 3 2 1  
+3 2 1  
+2 1  
+1  
+------------------------------------------------------------------------------------------------------------------------------------------------------
+// patterm match 8
+package MatchPatt;
+import java.util.*;
+
+public class Pattu1 {
+
+	public static void main(String[] args) {
+		
+			Scanner sc =new Scanner(System.in);
+			System.out.println("Enter no of row you want to see in pattern:");
+			int row=sc.nextInt();
+			System.out.println("...Pattern is....");
+			for(int i=row; i >=1; i--)              // condtion is imp responsible for that pattern making situation
+			{
+				for(int j=1;j<=i;j++)           // condtion is imp responsible for that pattern making situation
+				{
+					System.out.print( j+" ");
+				}
+				System.out.println();
+				}
+			for(int i=2;i<=row;i++)
+			{
+				for(int j=1;j<=i;j++)
+				{
+					System.out.print( j+" ");
+			}
+				System.out.println();
+		
+	    	}
+			sc.close();
+		}
+}
+	output:Enter no of row you want to see in pattern:
+6
+...Pattern is....
+1 2 3 4 5 6 
+1 2 3 4 5 
+1 2 3 4 
+1 2 3 
+1 2 
+1 
+1 2 
+1 2 3 
+1 2 3 4 
+1 2 3 4 5 
+1 2 3 4 5 6 
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+// patter match 9
+package MatchPatt;
+import java.util.*;
+
+public class Pattu1 {
+
+	public static void main(String[] args) {
+		
+			Scanner sc =new Scanner(System.in);
+			System.out.println("Enter no of row you want to see in pattern:");
+			int row=sc.nextInt();
+			System.out.println("...Pattern is....");
+			for(int i=1; i <=row; i++)             
+			{
+				for(int j=1;j<=i;j++)           // condtion is imp responsible for that pattern making situation
+				{
+					System.out.print( j+" ");
+				}
+				for(int j=i-1;j>=1;j--)          // condtion is imp responsible for that pattern making situation
+				{
+					System.out.print(j+" ");
+				}
+				
+		
+				System.out.println();
+		
+	    	}
+			sc.close();
+		}
+}
+output:Enter no of row you want to see in pattern:
+8
+...Pattern is....
+1 
+1 2 1 
+1 2 3 2 1 
+1 2 3 4 3 2 1 
+1 2 3 4 5 4 3 2 1 
+1 2 3 4 5 6 5 4 3 2 1 
+1 2 3 4 5 6 7 6 5 4 3 2 1 
+1 2 3 4 5 6 7 8 7 6 5 4 3 2 1 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// pattn match 10
+package MatchPatt;
+import java.util.*;
+
+public class Pattu1 {
+
+	public static void main(String[] args) {
+		
+			Scanner sc =new Scanner(System.in);
+			System.out.println("Enter no of row you want to see in pattern:");
+			int row=sc.nextInt();
+			System.out.println("...Pattern is....");
+			for(int i=1; i <=row; i++)             
+			{
+				for(int j=i; j>=1;j--)           // condtion is imp responsible for that pattern making situation
+				{
+					System.out.print( j+" ");
+				}
+				
+		
+				System.out.println();
+		
+	    	}
+			sc.close();
+		}
+}
+output:Enter no of row you want to see in pattern:
+6
+...Pattern is....
+1 
+2 1 
+3 2 1 
+4 3 2 1 
+5 4 3 2 1 
+6 5 4 3 2 1 
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+//patt match 11
+package MatchPatt;
+import java.util.*;
+
+public class Pattu1 {
+
+	public static void main(String[] args) {
+		
+			Scanner sc =new Scanner(System.in);
+			System.out.println("Enter no of row you want to see in pattern:");
+			int row=sc.nextInt();
+			System.out.println("...Pattern is....");
+			for(int i=1; i <=row; i++)             
+			{ for(int j=1; j<i;j++) // condtion is imp responsible for that pattern making situation
+			 {
+		          System.out.print(" ");
+			 }
+			    for(int j=i;j<=row;j++)
+				  {
+					System.out.print(j);
+				  }
+				    System.out.println();
+			}
+				
+			for (int i = row-1; i >= 1; i--) 
+			       { for (int j = 1; j < i; j++) 
+			           {
+			            System.out.print(" ");
+			           }
+			 
+			    for (int j = i; j <= row; j++)
+			            {
+			                System.out.print(j);
+			            }
+			        
+				System.out.println();
+		
+	    	}
+			sc.close();
+		}
+}
+	
+output: Enter no of row you want to see in pattern:
+6
+...Pattern is....
+123456
+ 23456
+  3456
+   456
+    56
+     6
+    56
+   456
+  3456
+ 23456
+123456
+--------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
