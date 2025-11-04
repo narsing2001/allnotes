@@ -1,0 +1,61 @@
+cardinality: uniqueness of the column which is important it means the when we define uniqueness of the model
+
+cross filter: cross filtering means the way that one visual element can effect the data displayed in the another visual element data c
+cross filter direction determine which direction the filter is occur
+
+in powerbi,cross filter has two cross filter direction:
+1)single direction
+2)both direction
+
+1)single direction: filtering in one direction is called single direction 
+2)both direction: filtering occur in the both direction
+
+
+DAEX:it is formula language used in the powerbi and other Microsoft product like analysis,and service products by the help of this formula language  we can create custom calculation and algorithm from the data
+daex help to manipulate and analyse the data by providing set of function,column, etc
+
+by the help of the deex:we can calculate complex formula can develop customise algorithm,we can create dynamic grouping of the data
+time intelligence calculations i.e year to date no of the product sell in particular year
+we can create data modelling and we can create relationship
+
+expression: calculate column=in this expression we can calculate and store data in the table,while performing this operation 
+we create new column with a value calculate with the expression
+measures=in this expression we perform dynamic calculation based on the data that we can analyse, example sum, count, average,
+time intelligence expression=this expression perform calculation based on the time basic
+text function=this expression manipulate text data such as concatenation,replace,extract data
+information function=in this expression we get information about the data such as datatype exception handling etc \
+filter function=filter data based on the condition sumif ,countif
+statistical function= in this function statical operation,average variance  can be calculated 
+calculated column= are calculated based on the data model which means it is column that contains value of the each row and stored in the memory
+meausres=are the dynamic calculations that perform operation based on the data,calculated value that is needed to be the specified
+
+
+Date and time= this function works with the date function with,now,year
+text function=this function work with the text value such as concate,lower,upper
+information function =is used to obtain value and datatypes such as istext,
+filter function= filter function is used to filtering the data based on the condition such as filter calculate table 
+aggregation function=tis function is used to find the aggregate of the data such as sum,avg etc
+time intelligence data=this function is used to find the time changed and  timely dealed data
+
+
+lookup function =if,switch etc function =this function is used for the looking up the values,lookup value
+math trignomerty= sin,cosine,tan etc=
+statistical function=standard deviation,mean,median,mode
+financial fucntion=percentage,npv,irr,profit loss
+Date and time function
+
+logical function= IF, and, or, not, switch, iferror,ifna
+
+Column12 =IF(OR(Customers[BirthDate].[Year]>1990,Customers[HomeOwner]="Y"),"Rich","POOR") 
+
+Column 2 = IF(AND(Customers[BirthDate].[Year]>1970,Customers[HomeOwner_13]="Y"),"Rich","POOR")
+
+Column4 = SWITCH(TRUE(), Customers[NameLength]<=3,"Child", Customers[NameLength]>3,"Adult", "Old")
+
+
+
+
+
+
+
+

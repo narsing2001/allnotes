@@ -1,0 +1,107 @@
+
+
+1990 =>initially the name of the java:
+green talk (initial name of the java) after new year name change to oak(coffee tree)
+because of this java(1995) have cup symbol, then name is selected
+java is Island in Indonesia for where most of the coffee is export 
+----------------------------------
+primitive data type(inbuilt/predefined
+
+C=>int,float,double,short,long,char
+C++=>int,float,double,short,long,char,bool
+Java=>int,float,double,short,long,char,boolean,byte
+
+-----------------------------------------------------------
+
+//numeric datatype=>int,short,long,byte=>whole number
+//float,double=>floating point number
+//non-numeric datatype=>char,boolean
+
+--------------------------------------
+byte(0-127 or -128 to 127) 1byte = 8 bits
+short(-32768 to 32767) 1short = 2 bytes
+int(-2147483648 to 2147483647) 1int= 4 bytes
+long(-9,223,372,036,854,775,808 to 9,223,372,036,854,775,807) 1long = 8 bytes
+float a=20.832738f;=>shows upto 7 digit
+double a=24.4944849595; => shows upto 
+1 char =2 bytes
+1 Boolean =1 bit
+
+Non-Primitive datatype
+-----------------------------------------------------------------------------
+//c=>array,pointer,structure,union
+ //c++=>array,pointer,class
+ //java=>array.class,string,interface
+
+---------------------------------------------------------------
+//String a="mike";(which can be used as primitive datatype)
+ //String as class(non-primitive)
+ //size of the string is depend upon the number of character stored in string
+ //String a='mike' =>each character is 2 byte=4*2=8byte is the string size
+----------------------------------------------------------------------
+
+Secure::concept like operator overloading and pointer is remove make java secure
+simple: everything is object in the java
+-----------------------------------------------------------------------
+// package name start from capital
+// variable name should start from the small case
+// class name start from the uppercase
+
+--------------------------
+classes are use to store the data which is coming from the frontend
+
+we can put the instance variable/properties of an object, method, constructor inside the class
+---------------------------------------------
+function =>declare outside the class and outside the main,inside 
+constructor=> same as class name called without calling it.
+-------------------------------------------------------------------
+constructor is use to differentiate the instance variable and local variable or formal parameter and instance variable and properties of the object
+--------------------------------------------------------
+it is used to initialize the instance variable of the class
+----------------------------------------
+this is compulsoury when this.property=property,this.name=name is same
+-------------------------------------------------------------
+block=>1)instance initializer block
+2)static block
+
+static block=>instance block=>constructor=>method
+==================================================================
+static variable => it share common property for all instance of object
+---------------------------------------
+instance and object are the same throughout which is accessed through the object of that class
+-------------------------------
+Emp e1=new Emp(101,"mike"); //object instantiation
+-----------------------------------
+static to non-static access=>
+1)inside the static method we cannot access the non-static instance variable
+2)inside the non-static method we can access the static instance variable
+-------------------------------------------------
+to call static method we need class name
+to call 
+
+------------------------------------------------------------
+variable ,method are public,private,protected,default
+-------
+while constructor and class cannot be private
+------
+instance variable are variable and properties
+-----------------------------------------
+we cannot create constructor private due to private cannot accesss when its object is created
+--------------------------------
+when instance is created than methos within same class is called by the this.method name in another method or class
+-----------------------------------------------------------
+access specifiers
+==================
+
+             within same class     within same package       outside the package(subclass)           outside the package 
+
+public        yes                     yes                     yes                                      yes
+
+protected      yes                      yes                   yes(only derived class)                 no
+
+default       yes                       yes                    no                                     no
+
+private       yes                        no                    no                                      no
+
+
+
